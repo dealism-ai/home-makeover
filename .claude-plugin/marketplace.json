@@ -1,0 +1,13 @@
+{
+  "name": "decormake",
+  "owner": { "name": "DecorMake" },
+  "metadata": { "description": "DecorMake 家居改造顾问插件" },
+  "plugins": [
+    {
+      "name": "decormake",
+      "source": "./plugins/decormake",
+      "description": "家居改造顾问：整屋 / 房间 / 空房间 / 角落 / 租房改造，效果图、尺寸图、改造方案书、带真实链接的清单、花费和工期。",
+      "version": "1.4.2"
+    }
+  ]
+}

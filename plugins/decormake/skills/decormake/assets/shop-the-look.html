@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  "点图买同款"页面。复制到用户的工作目录（和 hotspots.js、效果图、原图放在一起），文件名用用户的语言
+  （中文「点图买同款.html」，英文 shop-the-look.html……）。只需要改两处：<title>/<h1> 等可见文字翻译成用户的语言，
+  以及下面 dm-data 里的数据。卡片、清单表和合计都由 hotspots.js 从同一份数据生成，不要手写。
+-->
+<html lang="{{语言代码}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{房间名}} · 点图买同款</title>
+<style>
+  :root { --ink:#2b2622; --muted:#7a716a; --paper:#fbf9f6; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.6 -apple-system, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK SC", "Noto Sans", "Segoe UI", Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 28px 0 8px; }
+  .sub { color: var(--muted); margin-bottom: 14px; }
+  .note { color: var(--muted); font-size: 13px; }
+  html[lang^="ja"] body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; }
+  html[lang^="ko"] body { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  html[lang="zh-TW"] body, html[lang="zh-HK"] body { font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{房间名}}：{{一句话方案}}</h1>
+  <div class="sub">合计 <b class="dm-total"></b> · {{时长}}</div>
+
+  <div class="dm-look"></div>
+
+  <h2>{{"这些都在图里"}}</h2>
+  <div class="dm-cards"></div>
+
+  <h2>{{"清单"}}</h2>
+  <div class="dm-table"></div>
+  <p class="note">{{查询日期}} 查询时价格。效果示意，比例为估算，外观以商品页为准。"搜索关键词"不是链接，点了会打开搜索并复制关键词。</p>
+</main>
+
+<script type="application/json" id="dm-data">
+{
+  "lang": "zh",
+  "currency": "¥",
+  "render": "{{效果图.jpg}}",
+  "before": "{{原图.jpg}}",
+  "items": []
+}
+</script>
+<script src="hotspots.js"></script>
+</body>
+</html>

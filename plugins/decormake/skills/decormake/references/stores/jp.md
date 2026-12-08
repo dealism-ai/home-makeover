@@ -1,0 +1,28 @@
+# 日本：家居购物平台（2026-12 实测）
+
+测试出口 IP 在美国；Yahoo!ショッピング全站搜索、ベルメゾン在日本 IP 下可能可以（未验证）。Amazon 对美国 IP 显示美元价。
+
+**能核实（标题+价格）**：Amazon.co.jp（curl）、Yahoo 单店商品页、ニトリ、IKEA Japan、unico、Francfranc（Shopify；unico JSON 价格是日元 ×100）、ディノス、カインズ。楽天商品页 curl 被拦、WebFetch 能拿标题。LOWYA 要浏览器。
+**目前停业，不要跳转**：無印良品ネットストア（2026-11-06 起因撞库攻击停止，恢复未定）、DCMオンライン（维护停止，实体店正常）。
+
+| 平台 | 搜索链接 | 定位 |
+|---|---|---|
+| 楽天市場 | `https://search.rakuten.co.jp/search/mall/{kw}/` | 最常用 EC（77%）；窗帘、地毯、寝具、观叶植物、壁纸专门店最多 |
+| Amazon.co.jp | `https://www.amazon.co.jp/s?k={kw}` | 收纳、照明、DIY 工具、突っ張り棒、ピンフック等小件最快 |
+| Yahoo!ショッピング | `https://shopping.yahoo.co.jp/search?p={kw}` | 第三大，结构类似楽天，PayPay 返点 |
+| ニトリ | `https://www.nitori-net.jp/ec/keyword/{kw}/`（`/ec/search/?q=` 是空壳） | "お値段以上"；大件、定制窗帘、Nウォーム寝具、收纳；默认首选 |
+| IKEA Japan | `https://www.ikea.com/jp/ja/search/?q={kw}` | 北欧平价，要自己组装 |
+| LOWYA | `https://www.low-ya.com/goods?keyword={kw}` | 网红设计家具，性价比 |
+| unico | `https://www.unico-fan.co.jp/search?q={kw}` | 都市自然复古风，中–中高 |
+| Francfranc | `https://francfranc.com/search?q={kw}` | 时髦杂货、照明、软装 |
+| ディノス | `https://www.dinos.co.jp/defaultMall/sitemap/CSfSearchList_001.jsp?KEY_SEARCH={kw}`（关键词必须 Shift_JIS 编码） | 目录邮购老牌，尺寸选择多 |
+| ベルメゾン | 官网 403；走楽天 `bellemaison-interior` 店 | 窗帘尺寸非常全 |
+| カインズ | `https://www.cainz.com/search/?q={kw}` | 设计感最强的家居建材店；DIY、涂料、收纳、园艺 |
+| コーナン | `https://www.kohnan-eshop.com/shop/goods/search.aspx?keyword={kw}` | 关西强势建材店 |
+| 島忠 HOME'S | `https://netshop.shimachu.co.jp/shop/goods/search.aspx?keyword={kw}` | 家具+建材（ニトリ集团） |
+| 观叶植物 | HitoHana、AND PLANTS、GreenSnapSTORE | 大型绿植配送 |
+
+**品类默认**：大件 ニトリ / LOWYA、IKEA；窗帘寝具 ニトリ / 楽天；ラグ 楽天 / ニトリ、unico；照明 楽天 / IKEA、Francfranc（吸顶灯用引掛シーリング接口）；収納 ニトリ / Amazon、IKEA（無印恢复前不推）；観葉植物 楽天 / HitoHana、AND PLANTS；DIY・塗料 カインズ / Amazon。
+**租房（賃貸，原状回復）**：突っ張り棒、2×4 支柱（LABRICO、DRAW A LINE、ディアウォール）——カインズ、コーナン、Amazon、楽天；ピンフック / 石膏ボード用フック（壁美人）——Amazon、カインズ；はがせる壁紙、リメイクシート——楽天（壁紙屋本舗）、Amazon、カインズ、ニトリ。
+**参考**：常用 EC 楽天 77%、Amazon 75%、Yahoo 第 3（MMDLabo 2025-12）；家具 66.6% 主要在实体店买（NEXER 2026-01）。
+**联盟**：Amazonアソシエイト（インテリア・家具・寝具 3%，DIY・工具 4%，官方）；楽天アフィリエイト（免费无审核，类目 2–4%，单件上限 1,000 円，以楽天キャッシュ支付）；Yahoo!ショッピングアフィリエイト（2026-01 改版，基本 2–4% + 店铺加成最高合计 52%，PayPayマネー）；ニトリ、LOWYA、ベルメゾン等在楽天 / Yahoo 有官方店，商城联盟即可覆盖。官方 API：楽天 Ichiba Item Search API、Amazon 商品 API（都要注册），比抓网页稳定。
