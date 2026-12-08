@@ -27,3 +27,15 @@
 **租房**：Command 挂钩、tension rod、peel-and-stick 墙纸（NuWallpaper、RoomMates、Tempaper）、plug-in sconce——Target 最容易核实。
 **规模参考**：Home News Now 125（2025 家具+床品）：Wayfair 59.6 亿美元、Amazon 57 亿、Walmart 35.2 亿、Costco 35 亿、Williams-Sonoma 集团 29 亿、IKEA 28.1 亿、Target 16.8 亿。
 **联盟**：Amazon Associates 家居 3%；Wayfair 约 5–7%（CJ/Impact）；Walmart 最高 4%（Impact）；Home Depot 约 1%（部分装饰 8%）；Lowe's 约 1–2%；IKEA US 无联盟；Target 的佣金制创作者计划 2026-05 关闭，现状需核实；Etsy 约 4%（Awin）；Castlery 有自有联盟页。
+
+## 找师傅 / Who to hire（2026-12-08 实测）
+
+| 平台 | 适合 | 链接 | 参考价 |
+|---|---|---|---|
+| Taskrabbit | 家具组装、上墙（电视 / 搁板 / 画 / 窗帘杆）、搬重家具；IKEA 官方组装合作方 | 组装 `https://www.taskrabbit.com/services/furniture-assembly`；上墙 `https://www.taskrabbit.com/services/mounting`；杂活 `https://www.taskrabbit.com/services/handyman`；搬重物 `https://www.taskrabbit.com/services/moving/heavy-furniture` | 按 Tasker 时薪，搬重家具约 $30/h 起 |
+| Thumbtack | 本地比价：电视上墙、组装、handyman、刷漆 | `https://www.thumbtack.com/k/tv-wall-mount-install/near-me`、`/k/furniture-assembly/near-me/`、`/k/handyman/near-me/`（搜索页是 404，不要拼） | 电视上墙 $100–130；组装 $120–150；handyman $60–100/h；装灯具约 $75；刷一个房间 $364–965 |
+| IKEA Assembly | 买 IKEA 时加组装（Taskrabbit 履约） | `https://www.ikea.com/us/en/customer-service/services/assembly/` | 最低 $52 |
+| Handy | 组装、上墙、handyman | `https://www.handy.com/services/furniture-assembly` | 页面不标价 |
+| Angi / Home Depot Installation | 刷漆、电工等大一点的活；买 Home Depot 商品加安装 | 境外打不开（403），只给首页 `https://www.angi.com/`，标"未能打开核实" | — |
+
+**默认**：组装 → Taskrabbit（买 IKEA 用 IKEA Assembly）；搁板 / 画 / 窗帘杆 / 电视上墙 → Taskrabbit Mounting；刷墙 → Thumbtack；装灯具 → Thumbtack handyman，接线复杂的找 licensed electrician；搬大件 → Taskrabbit。

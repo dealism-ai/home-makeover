@@ -62,6 +62,9 @@ def main():
     ap.add_argument("-o", "--out", default="elevation.svg")
     ap.add_argument("--lang", help="zh / zh-TW / en / ja / ko / es / fr / de（默认取 JSON 里的 lang，再默认 zh）")
     ap.add_argument("--units", choices=["metric", "imperial", "both"], help="显示单位（JSON 里永远写厘米）")
+    ap.add_argument("--focus", help="只突出这一步要装的东西（逗号分隔的 id 或 label）：其他东西变淡、不标尺寸，"
+                    "突出的东西画完整的尺寸线（离左墙、离地、宽、高）。给步骤示意图和上门安装的师傅用")
+    ap.add_argument("--title", help="图的标题（例如「第 2 步：装窗帘杆」），不写就用墙名")
     a = ap.parse_args()
     data = json.load(open(a.layout, encoding="utf-8"))
     lang, units = settings(data, a)
@@ -70,17 +73,20 @@ def main():
     W, H = wall["width"], wall["height"]
     wname = wall.get("name", T(lang, "wall"))
     items = data.get("items", [])
+    focus = set(x.strip() for x in (a.focus or "").split(",") if x.strip())
+    PT = PAD_T + (34 if focus else 0)  # 有 --focus 时，墙顶上方留一条尺寸链
+    is_focus = lambda it: not focus or str(it.get("id", "")) in focus or it.get("label") in focus
     openings = data.get("openings", [])
     fixtures = data.get("fixtures", [])
 
     X = lambda v: PAD_L + v * SCALE
-    Y = lambda v: PAD_T + (H - v) * SCALE  # 高度向上
+    Y = lambda v: PT + (H - v) * SCALE  # 高度向上
     svg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W*SCALE+PAD_L+PAD_R}" height="{H*SCALE+PAD_T+PAD_B}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W*SCALE+PAD_L+PAD_R}" height="{H*SCALE+PT+PAD_B}" '
         f'font-family="{FONT}" font-size="12">',
         '<rect width="100%" height="100%" fill="#fff"/>',
         f'<text x="{PAD_L}" y="28" font-size="16" font-weight="600">'
-        f'{esc(T(lang, "elev_title", name=wname, w=L(W, True), h=L(H, True)))}</text>',
+        f'{esc(a.title or T(lang, "elev_title", name=wname, w=L(W, True), h=L(H, True)))}</text>',
     ]
     notes = []
     if data.get("estimated"):
@@ -114,8 +120,37 @@ def main():
         svg.append(f'<text x="{X(o["x"]+o["w"]/2)}" y="{Y(o["bottom"])+14}" text-anchor="middle" fill="#3B6E91" font-size="11">'
                    f'{esc(T(lang, "sill", v=L(o["bottom"])))}</text>')
 
+    # 有 --focus 时先画不相关的（淡），再画这一步的东西，尺寸线压在最上面
+    items = sorted(items, key=lambda it: is_focus(it))
     for idx, it in enumerate(items):
         it.setdefault("bottom", 0)
+        if focus and not is_focus(it):
+            svg.append(f'<rect x="{X(it["x"])}" y="{Y(it["bottom"]+it["h"])}" width="{it["w"]*SCALE}" height="{max(it["h"]*SCALE,3)}" '
+                       'fill="#F2EFEA" stroke="#C9C3BA" stroke-width="1.2" stroke-dasharray="4 3" rx="2"/>')
+            cy = Y(it["bottom"] + it["h"] / 2) if it["h"] >= 12 else Y(it["bottom"] + it["h"]) - 6
+            svg.append(f'<text x="{X(it["x"]+it["w"]/2)}" y="{cy}" text-anchor="middle" dominant-baseline="middle" fill="#AAA">'
+                       f'{esc(it["label"])}</text>')
+            continue
+        if focus:
+            it["new"] = True
+            # 尺寸链画在墙顶上方（不压住门窗）：左墙 → 物体左边 → 物体右边 → 右墙，物体两边拉细引线上去
+            C = "#C0703A"
+            cy0 = Y(H) - 16
+            right = W - it["x"] - it["w"]
+            for xv in (0, it["x"], it["x"] + it["w"], W):
+                svg.append(f'<line x1="{X(xv)}" y1="{cy0-6}" x2="{X(xv)}" y2="{cy0+6}" stroke="{C}" stroke-width="1.3"/>')
+            for xv in (it["x"], it["x"] + it["w"]):
+                svg.append(f'<line x1="{X(xv)}" y1="{cy0}" x2="{X(xv)}" y2="{Y(it["bottom"]+it["h"])}" stroke="{C}" stroke-width="0.8" stroke-dasharray="2 3"/>')
+            svg.append(f'<line x1="{X(0)}" y1="{cy0}" x2="{X(W)}" y2="{cy0}" stroke="{C}" stroke-width="1.3"/>')
+            for a0, a1 in ((0, it["x"]), (it["x"], it["x"] + it["w"]), (it["x"] + it["w"], W)):
+                if a1 - a0 > 0:
+                    svg.append(f'<text x="{X((a0+a1)/2)}" y="{cy0-5}" text-anchor="middle" fill="{C}" font-weight="700" '
+                               f'paint-order="stroke" stroke="#fff" stroke-width="3">{L(a1-a0)}</text>')
+            if it["bottom"] > 0:
+                vx = X(it["x"] + it["w"] * 0.25)
+                svg.append(f'<line x1="{vx}" y1="{Y(0)}" x2="{vx}" y2="{Y(it["bottom"])}" stroke="{C}" stroke-width="1.3" stroke-dasharray="5 3"/>')
+                svg.append(f'<text x="{vx+5}" y="{(Y(0)+Y(it["bottom"]))/2}" fill="{C}" font-weight="700" '
+                           f'paint-order="stroke" stroke="#FAF8F5" stroke-width="3">{esc(T(lang, "height", v=L(it["bottom"])))}</text>')
         new = it.get("new")
         svg.append(f'<rect x="{X(it["x"])}" y="{Y(it["bottom"]+it["h"])}" width="{it["w"]*SCALE}" height="{max(it["h"]*SCALE,3)}" '
                    f'fill="{"#F5D9B8" if new else "#E3DED6"}" stroke="{"#C0703A" if new else "#777"}" stroke-width="2" rx="2"/>')
@@ -150,6 +185,8 @@ def main():
                 report.append(T(lang, "covers_fixture", a=tag, b=f["label"], v=L(f["bottom"])))
 
     for i, p in enumerate(items):
+        if not is_focus(p):
+            continue
         for q in items[i + 1:]:
             if overlap(p, q) and not (p.get("may_cover") or q.get("may_cover")):
                 report.append(T(lang, "elev_overlap", a=p["label"], b=q["label"]))
@@ -158,7 +195,7 @@ def main():
         svg.append(f'<rect x="{X(f["x"])-5}" y="{Y(f["bottom"])-5}" width="10" height="10" fill="#fff" stroke="#C0392B" stroke-width="1.5"/>')
         svg.append(f'<text x="{X(f["x"])+8}" y="{Y(f["bottom"])+4}" fill="#C0392B" font-size="11">{esc(f["label"])} {L(f["bottom"])}</text>')
 
-    svg.append(f'<text x="{PAD_L}" y="{H*SCALE+PAD_T+PAD_B-12}" fill="#666">{esc(T(lang, "legend_elev", u=unit_name(units)))}</text>')
+    svg.append(f'<text x="{PAD_L}" y="{H*SCALE+PT+PAD_B-12}" fill="#666">{esc(T(lang, "legend_elev", u=unit_name(units)))}</text>')
     svg.append("</svg>")
     with open(a.out, "w", encoding="utf-8") as fh:
         fh.write("\n".join(svg))

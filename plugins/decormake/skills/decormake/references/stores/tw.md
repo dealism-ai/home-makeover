@@ -27,3 +27,13 @@
 **窗帘**：IKEA 多为两件一组、标单片宽，用量桿宽 ×1.5–2；NITORI 现成窗帘单片装、已做 1.5 倍褶；遮光分级 1 级最高（≥99.99%）。
 **联盟**：蝦皮分润计划（要审核、社群门槛，官方未公开分类费率，现在能否报名不确定）；momo 点点赚新版 2026-02 上线（最高 20%，家具类费率未查到）；通路王 iChannels（个人可加入，momo、博客來曾是广告主）；PChome、IKEA、NITORI、特力未找到公开联盟。
 **参考**：104／未来流通研究所 2026H1 电商流量排行；数位时代 2025 零售市占。
+
+## 找師傅（2026-12-08 實測）
+
+| 平台 | 適合 | 連結 | 參考價 |
+|---|---|---|---|
+| PRO360 達人網 | 窗簾軌道、家具組裝、燈具、油漆、水電、搬家，台灣最全 | 搜尋 `https://www.pro360.com.tw/search?q={q}`；分類 `https://www.pro360.com.tw/category/curtain_rail_install`、`/category/ikea_furniture_assembly`、`/category/wall_painting`、`/category/handyman_ver2`、`/category/lighting_maintenance`、`/category/moving` | 窗簾軌道 NT$200–300/支；代客組裝 NT$600–3,000/件；油漆 NT$500–1,500/坪；燈具安裝 NT$900 起 |
+| IKEA 組裝 / 上牆服務 | 買 IKEA 時加組裝、上牆 | `https://www.ikea.com.tw/zh/customerservice/about-service/assembly` | 商品價 7%，最低 NT$400；鑽洞 NT$30/洞 |
+| 特力屋管家 | 免費到府評估：燈具、小修繕 | `https://www.trplus.com.tw/` | 官網不標價 |
+
+**默認**：窗簾軌道 / 桿 → PRO360；家具組裝 → IKEA 官方，非 IKEA 用 PRO360；燈具 / 小水電 → PRO360「燈具安裝」或特力屋管家；油漆 → PRO360；搬大件 → PRO360 moving。

@@ -12,6 +12,7 @@
     python3 hotspot_preview.py page.html -o check.png                 # 读页面里所有 dm-data 数据块
     python3 hotspot_preview.py page.html --room bedroom -o check.png  # 多房间时只看一间
     python3 hotspot_preview.py data.json -o check.png                 # 也可以直接给 JSON
+有 looks（切换标签）时，每个方案各出一张：check-1.png、check-2.png……，按 looks 的顺序。
 效果图路径按数据里的 "render" 相对于页面 / JSON 所在文件夹解析。
 只用标准库；生成 SVG 后在 macOS 上用 qlmanage 转成 PNG（其他系统只输出 SVG，用浏览器打开看）。
 """
@@ -41,6 +42,25 @@ def blocks(path, room):
     return out
 
 
+def expand_looks(d):
+    """有 looks（多方案 / 多款商品切换）时，每个方案展开成一份：自己的效果图 + 自己的商品，逐张核对。
+    合并规则和 hotspots.js 一致：写了 items 用 items；否则用顶层 items，按 remove / swap / add 改。"""
+    looks = d.get("looks") or []
+    if not looks:
+        return [d]
+    out = []
+    for lk in looks:
+        if lk.get("items") is not None:
+            items = lk["items"]
+        else:
+            items = [dict(it) for it in d.get("items", []) if it.get("id") not in (lk.get("remove") or [])]
+            for it in items:
+                it.update((lk.get("swap") or {}).get(it.get("id"), {}))
+            items += lk.get("add") or []
+        out.append(dict(d, render=lk.get("render") or d.get("render"), items=items, label=lk.get("label", "")))
+    return out
+
+
 def size_of(img):
     try:
         o = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", img], capture_output=True, text=True).stdout
@@ -57,7 +77,7 @@ def main():
     ap.add_argument("-o", "--out", default="hotspot-check.png")
     a = ap.parse_args()
     base = os.path.dirname(os.path.abspath(a.source))
-    datas = blocks(a.source, a.room)
+    datas = [x for b in blocks(a.source, a.room) for x in expand_looks(b)]
     if not datas:
         sys.exit("没找到 dm-data 数据块")
     outs = []
@@ -80,10 +100,12 @@ def main():
             if poly and len(poly) > 2:
                 pts = " ".join(f"{ox + x / 100 * w},{oy + y / 100 * h}" for x, y in poly)
                 parts.append(f'<polygon points="{pts}" fill="rgba(120,200,255,.15)" stroke="#6cc4ff" stroke-width="{r/5}" stroke-linejoin="round"/>')
-                if not box:
-                    xs, ys = [p[0] for p in poly], [p[1] for p in poly]
-                    box = [min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)]
-            if box and len(box) == 4:  # 商品范围：点开时这一圈会发光，其余压暗，所以框要贴合这件东西
+            derived = False
+            if poly and len(poly) > 2 and not box:  # 只有轮廓时，范围从轮廓算（光点位置用），不再另画虚线框
+                xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+                box = [min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)]
+                derived = True
+            if box and len(box) == 4 and not derived:  # 商品范围：点开时这一圈会发光，其余压暗，所以框要贴合这件东西
                 bx, by, bw, bh = ox + box[0] / 100 * w, oy + box[1] / 100 * h, box[2] / 100 * w, box[3] / 100 * h
                 parts.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="{r/3}" fill="rgba(255,190,120,.12)" '
                              f'stroke="#ffb46a" stroke-width="{r/6}" stroke-dasharray="{r/1.5},{r/3}"/>')
@@ -115,7 +137,7 @@ def main():
         else:
             out = svg_path
         outs.append(out)
-        print(f"已生成：{out}" + (f"（图里没有位置的：{', '.join(missing)}）" if missing else ""))
+        print(f"已生成：{out}" + (f" [{d['label']}]" if d.get("label") else "") + (f"（图里没有位置的：{', '.join(missing)}）" if missing else ""))
 
 
 if __name__ == "__main__":

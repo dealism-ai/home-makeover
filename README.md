@@ -38,9 +38,10 @@ Just send a photo and say what you want, or use a command:
 | `/decormake:makeover` | Make over a room or a corner |
 | `/decormake:whole-home` | Whole-home makeover |
 | `/decormake:will-it-fit` | Will this piece of furniture fit my place |
+| `/decormake:try-in-room` | Paste product links and see each one in your own room, switch to compare, tap to see the price |
 | `/decormake:plan-doc` | Turn the agreed plan into a document you can work from |
 
-It works one step at a time. First you get a verdict and one render. Then you choose whether to see what to buy, sizes or how to do it. Finally it puts everything into a report. When you choose what to buy, it also makes a "Shop the look" page: click an item in the render and its product card and link appear.
+It works one step at a time. First you get a verdict and one render. Then you choose whether to see what to buy, sizes or how to do it. Finally it puts everything into a report with three parts: a large after picture with a floating tag on every product (tap for price and link), a small "before" card to flip back to your photo, and buttons to switch between options, the steps (each with the products it uses, who to hire and a measured diagram you can send to the installer), and the full shopping list, folded away.
 
 ## Languages and regions
 

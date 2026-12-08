@@ -127,7 +127,7 @@ def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def draw_room(data, OX, OY, min_gap, lang="zh", units="metric"):
+def draw_room(data, OX, OY, min_gap, lang="zh", units="metric", focus=None):
     """画一个房间，返回 (svg 片段, 报告行)。OX/OY 是这个房间左上角在画布上的像素位置。"""
     room = data["room"]
     W, D = room["width"], room["depth"]
@@ -137,6 +137,9 @@ def draw_room(data, OX, OY, min_gap, lang="zh", units="metric"):
     name_of = lambda o: T(lang, o) if o in ("wall_L", "wall_R", "wall_T", "wall_B") else o
     px = lambda v: v * SCALE + OX
     py = lambda v: v * SCALE + OY
+    focus = focus or set()
+    is_focus = lambda it: not focus or str(it.get("id", "")) in focus or it.get("label") in focus
+    focus_labels = set(i["label"] for i in items if is_focus(i))
 
     svg = [
         f'<text x="{px(0)}" y="{py(0)-12}" font-size="15" font-weight="600">{esc(room.get("name", T(lang, "room")))} '
@@ -177,8 +180,15 @@ def draw_room(data, OX, OY, min_gap, lang="zh", units="metric"):
             report.append(T(lang, "out_of_room", a=rg["label"]))
 
     for it in items:
-        fill = "#F5D9B8" if it.get("new") else "#E3DED6"
-        stroke = "#C0703A" if it.get("new") else "#777"
+        if focus and not is_focus(it):  # 不是这一步的东西：淡色虚线，只写名字
+            svg.append(f'<rect x="{px(it["x"])}" y="{py(it["y"])}" width="{it["w"]*SCALE}" height="{it["d"]*SCALE}" '
+                       'fill="#F2EFEA" stroke="#C9C3BA" stroke-width="1.2" stroke-dasharray="4 3" rx="3"/>')
+            svg.append(f'<text x="{px(it["x"] + it["w"] / 2)}" y="{py(it["y"] + it["d"] / 2)}" text-anchor="middle" '
+                       f'dominant-baseline="middle" fill="#AAA">{esc(it["label"])}</text>')
+            continue
+        hi = it.get("new") or focus
+        fill = "#F5D9B8" if hi else "#E3DED6"
+        stroke = "#C0703A" if hi else "#777"
         svg.append(f'<rect x="{px(it["x"])}" y="{py(it["y"])}" width="{it["w"]*SCALE}" height="{it["d"]*SCALE}" '
                    f'fill="{fill}" stroke="{stroke}" stroke-width="2" rx="3"/>')
         cx, cy = px(it["x"] + it["w"] / 2), py(it["y"] + it["d"] / 2)
@@ -219,6 +229,8 @@ def draw_room(data, OX, OY, min_gap, lang="zh", units="metric"):
         return False
 
     for a, other, g, line in gaps(items, room):
+        if focus and a["label"] not in focus_labels and other not in focus_labels:
+            continue  # 这一步只标和要装的东西有关的距离
         if g < 0:
             report.append(T(lang, "overlap", a=a["label"], b=name_of(other)))
             continue
@@ -256,7 +268,10 @@ def main():
     ap.add_argument("-o", "--out", default="plan.svg")
     ap.add_argument("--lang", help="zh / zh-TW / en / ja / ko / es / fr / de（默认取 JSON 里的 lang，再默认 zh）")
     ap.add_argument("--units", choices=["metric", "imperial", "both"], help="显示单位（JSON 里永远写厘米）")
+    ap.add_argument("--focus", help="只突出这一步要摆的东西（逗号分隔的 id 或 label）：其他家具变淡，只标和它有关的距离")
+    ap.add_argument("--title", help="图的标题（例如「第 3 步：摆地毯」）")
     args = ap.parse_args()
+    focus = set(x.strip() for x in (args.focus or "").split(",") if x.strip())
 
     data = json.load(open(args.layout, encoding="utf-8"))
     lang, units = settings(data, args)
@@ -276,11 +291,11 @@ def main():
     ]
     if data.get("estimated"):
         svg.append(f'<text x="{max_x*SCALE+PAD}" y="26" text-anchor="end" fill="#C0703A">{esc(T(lang, "estimated"))}</text>')
-    if "rooms" in data and data.get("name"):
-        svg.append(f'<text x="{PAD}" y="26" font-size="17" font-weight="700">{esc(data["name"])}</text>')
+    if args.title or ("rooms" in data and data.get("name")):
+        svg.append(f'<text x="{PAD}" y="26" font-size="17" font-weight="700">{esc(args.title or data["name"])}</text>')
     report, doors = [], []
     for r in rooms:
-        part, rep = draw_room(r, PAD + r["origin"][0] * SCALE, top + r["origin"][1] * SCALE, min_gap, lang, units)
+        part, rep = draw_room(r, PAD + r["origin"][0] * SCALE, top + r["origin"][1] * SCALE, min_gap, lang, units, focus)
         svg += [s for s in part if 'data-door' not in s]
         doors += [s for s in part if 'data-door' in s]
         report += rep + [""]

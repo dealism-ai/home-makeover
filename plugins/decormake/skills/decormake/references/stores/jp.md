@@ -26,3 +26,15 @@
 **租房（賃貸，原状回復）**：突っ張り棒、2×4 支柱（LABRICO、DRAW A LINE、ディアウォール）——カインズ、コーナン、Amazon、楽天；ピンフック / 石膏ボード用フック（壁美人）——Amazon、カインズ；はがせる壁紙、リメイクシート——楽天（壁紙屋本舗）、Amazon、カインズ、ニトリ。
 **参考**：常用 EC 楽天 77%、Amazon 75%、Yahoo 第 3（MMDLabo 2025-12）；家具 66.6% 主要在实体店买（NEXER 2026-01）。
 **联盟**：Amazonアソシエイト（インテリア・家具・寝具 3%，DIY・工具 4%，官方）；楽天アフィリエイト（免费无审核，类目 2–4%，单件上限 1,000 円，以楽天キャッシュ支付）；Yahoo!ショッピングアフィリエイト（2026-01 改版，基本 2–4% + 店铺加成最高合计 52%，PayPayマネー）；ニトリ、LOWYA、ベルメゾン等在楽天 / Yahoo 有官方店，商城联盟即可覆盖。官方 API：楽天 Ichiba Item Search API、Amazon 商品 API（都要注册），比抓网页稳定。
+
+## 業者に頼む（找师傅，2026-12-08 实测）
+
+| 平台 | 适合 | 链接 | 参考价 |
+|---|---|---|---|
+| くらしのマーケット | 定价 + 评价的上门服务：家具組立、カーテンレール・ブラインド取付、テレビ壁掛け | `https://curama.jp/furniture-assembly/`、`https://curama.jp/blind-install/`、`https://curama.jp/tv-wall-mounting/`（搜索页 404，不要拼） | カーテンレール取付 6,500–12,000円/組；壁掛けテレビ 1.5万–8万円 |
+| ミツモア | 填需求多家报价：家具組立、壁掛けテレビ、便利屋 | `https://meetsmore.com/services/furniture-assembly`、`/services/tv-wall-mounting`、`/services/handyman` | ベッド組立 2,400–5,000円；テレビ金具取付 18,000–25,000円；便利屋 3,300–6,000円/時 |
+| ニトリ 組立サービス | 买ニトリ时在购物车勾选 | `https://www.nitori-net.jp/ec/userguide/delivery/furniture/` | 組立 2,750円/件；設置 6,600円 |
+| IKEA 家具組立て | 买 IKEA 时加组装 | `https://www.ikea.com/jp/ja/customer-service/services/assembly/` | 出張費 5,500円〜 + 組立費；壁固定 2,095円/件〜 |
+| ANYTIMES | 附近的人帮忙组装 IKEA 等 | `https://www.any-times.com/ikea` | 3,500円〜 |
+
+**默认**：家具組立 → くらしのマーケット（买ニトリ / IKEA 就加官方组装）；カーテンレール → くらしのマーケット blind-install；テレビ壁掛け → くらしのマーケット或ミツモア；照明・电气工事要有電気工事士资格，用ミツモア找；塗装、大型家具移動 → ミツモア便利屋。
