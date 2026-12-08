@@ -1,0 +1,52 @@
+# DecorMake 家居改造顾问
+
+[English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+一个像室内设计顾问一样工作的 Claude Code 插件。发一张房间、角落、家具或灵感图的照片，它会告诉你合不合适、具体怎么做：基于你自己房间的效果图、真实购买链接、平面图和立面图、做法、花费和工期。
+
+## 安装
+
+```bash
+claude plugin marketplace add dealism-ai/dealism-ai-decormake-plugin
+claude plugin install decormake@decormake
+```
+
+也可以在 Claude Code 里输入 `/plugin`，添加 marketplace `dealism-ai/dealism-ai-decormake-plugin` 后安装。
+
+更新：`claude plugin update decormake@decormake`
+
+## 出图 key
+
+Claude 本身不能生成图片。效果图用你自己的出图服务，费用走你自己的账户。以下任选一个：
+
+| 服务 | 环境变量 |
+|---|---|
+| OpenRouter（推荐） | `OPENROUTER_API_KEY` |
+| Google Gemini | `GEMINI_API_KEY` |
+| OpenAI | `OPENAI_API_KEY` |
+| fal | `FAL_KEY` |
+| 任何兼容 OpenAI 接口的服务 | `DECORMAKE_IMAGE_BASE_URL` · `DECORMAKE_IMAGE_KEY` · `DECORMAKE_IMAGE_MODEL` |
+
+写进 `~/.zshrc`（`export OPENROUTER_API_KEY=...`），或者写进 `~/.config/decormake/keys.env`（每行 `名字=值`）。没有 key 也能用：插件会先问你想用什么方式出图，也可以只给文字方案和尺寸图。
+
+## 怎么用
+
+直接发照片说需求就行，也可以用命令：
+
+| 命令 | 用途 |
+|---|---|
+| `/decormake:makeover` | 改造一个房间或角落 |
+| `/decormake:whole-home` | 整屋改造 |
+| `/decormake:will-it-fit` | 这件家具放我家合不合适 |
+| `/decormake:plan-doc` | 把定下的方案整理成能照着做的方案书 |
+
+它会一步一步来：先给判断和一张效果图，你再决定要不要看买什么、尺寸、怎么做，最后汇总成一份报告。选"买什么"时还会生成一个"点图买同款"网页，点效果图上的东西，就会弹出商品卡片和链接。
+
+## 语言和地区
+
+回答、尺寸图和方案书都用你的语言和当地单位，支持简体中文、繁体中文、英语、日语、韩语、西班牙语、法语、德语。购物平台按地区推荐，已整理中国大陆、美国、日本、韩国、台湾的常用平台。
+
+## 其他用法
+
+- **claude.ai**：下载 [`dist/decormake.skill`](dist/decormake.skill)，在设置 → Skills 里上传。
+- **Codex 或其他 agent**：把 `plugins/decormake/skills/decormake/` 文件夹放进它的 skills 目录。

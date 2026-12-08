@@ -1,0 +1,52 @@
+# DecorMake 홈 인테리어 어드바이저
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어**
+
+인테리어 디자이너처럼 상담해 주는 Claude Code 플러그인입니다. 방, 집의 한 코너, 가구, 참고하고 싶은 사진을 보내면 잘 어울리는지, 구체적으로 어떻게 하면 되는지 알려 줍니다. 내 방 사진을 바탕으로 한 예상 이미지, 실제 구매 링크, 평면도와 입면도, 작업 순서, 비용과 기간까지 제공합니다.
+
+## 설치
+
+```bash
+claude plugin marketplace add dealism-ai/dealism-ai-decormake-plugin
+claude plugin install decormake@decormake
+```
+
+Claude Code에서 `/plugin`을 입력하고 마켓플레이스 `dealism-ai/dealism-ai-decormake-plugin`을 추가해 설치할 수도 있습니다.
+
+업데이트: `claude plugin update decormake@decormake`
+
+## 이미지 생성 키
+
+Claude는 직접 이미지를 만들 수 없습니다. 예상 이미지는 사용자가 준비한 이미지 생성 서비스로 만들고, 비용은 사용자 계정으로 청구됩니다. 아래 중 하나를 설정하세요.
+
+| 서비스 | 환경 변수 |
+|---|---|
+| OpenRouter (추천) | `OPENROUTER_API_KEY` |
+| Google Gemini | `GEMINI_API_KEY` |
+| OpenAI | `OPENAI_API_KEY` |
+| fal | `FAL_KEY` |
+| OpenAI 호환 서비스 | `DECORMAKE_IMAGE_BASE_URL` · `DECORMAKE_IMAGE_KEY` · `DECORMAKE_IMAGE_MODEL` |
+
+`~/.zshrc`에 적거나(`export OPENROUTER_API_KEY=...`) `~/.config/decormake/keys.env`에 한 줄에 하나씩 `이름=값` 형식으로 적으면 됩니다. 키가 없어도 사용할 수 있습니다. 이 경우 이미지를 어떻게 만들지 먼저 물어보거나, 글로 된 계획과 치수도만 제공합니다.
+
+## 사용 방법
+
+사진을 보내고 원하는 것을 말하면 됩니다. 명령어도 쓸 수 있습니다.
+
+| 명령어 | 용도 |
+|---|---|
+| `/decormake:makeover` | 방이나 코너 꾸미기 |
+| `/decormake:whole-home` | 집 전체 인테리어 |
+| `/decormake:will-it-fit` | 이 가구가 우리 집에 맞는지 |
+| `/decormake:plan-doc` | 정해진 계획을 그대로 따라 할 수 있는 계획서로 정리 |
+
+한 번에 다 보여 주지 않고 한 단계씩 진행합니다. 먼저 판단과 예상 이미지 한 장을 보여 주고, 그다음 살 것, 치수, 작업 방법 중 무엇을 볼지 고르면, 마지막에 리포트로 정리합니다. 살 것을 고르면 '사진으로 쇼핑하기' 페이지도 만들어집니다. 예상 이미지에서 물건을 클릭하면 상품 카드와 링크가 나타납니다.
+
+## 언어와 지역
+
+답변, 치수도, 계획서는 사용자의 언어와 현지 단위로 만듭니다. 한국어, 영어, 중국어(간체·번체), 일본어, 스페인어, 프랑스어, 독일어를 지원합니다. 쇼핑몰은 지역에 맞게 추천하며, 한국, 미국, 일본, 대만, 중국 본토는 많이 쓰는 쇼핑몰을 정리해 두었습니다. 월세·전세라면 원상복구가 가능한 방법으로 제안합니다.
+
+## 다른 사용 방법
+
+- **claude.ai**: [`dist/decormake.skill`](dist/decormake.skill)을 내려받아 설정 → Skills에서 업로드합니다.
+- **Codex 등 다른 에이전트**: `plugins/decormake/skills/decormake/` 폴더를 해당 에이전트의 skills 디렉터리에 넣습니다.
