@@ -8,12 +8,12 @@
 
 <table>
 <tr>
-<td width="50%"><img src="screenshots/hero.jpg" alt=""><br><sub>レポート：アフターの画像の商品ごとに価格タグ</sub></td>
-<td width="50%"><img src="screenshots/try.jpg" alt=""><br><sub>うちに置いてみる：ソファをタップで価格とリンク</sub></td>
+<td width="50%"><img src="screenshots/ja/hero.jpg" alt=""><br><sub>レポート：アフターの画像の商品ごとに価格タグ</sub></td>
+<td width="50%"><img src="screenshots/ja/card.jpg" alt=""><br><sub>タグをタップ：価格・サイズ・商品リンク</sub></td>
 </tr>
 <tr>
-<td><img src="screenshots/step.jpg" alt=""><br><sub>各手順に使う商品、頼める業者、業者向けの寸法図</sub></td>
-<td align="center"><img src="screenshots/mobile.jpg" alt="" width="70%"><br><sub>スマホ表示</sub></td>
+<td><img src="screenshots/ja/step.jpg" alt=""><br><sub>各手順に使う商品、頼める業者、業者向けの寸法図</sub></td>
+<td align="center"><img src="screenshots/ja/mobile.jpg" alt="" width="70%"><br><sub>スマホ表示</sub></td>
 </tr>
 </table>
 

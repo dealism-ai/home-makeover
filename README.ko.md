@@ -8,12 +8,12 @@
 
 <table>
 <tr>
-<td width="50%"><img src="screenshots/hero.jpg" alt=""><br><sub>리포트: 바꾼 후 이미지의 상품마다 가격 태그</sub></td>
-<td width="50%"><img src="screenshots/try.jpg" alt=""><br><sub>우리 집에 놓아 보기: 소파를 누르면 가격과 링크</sub></td>
+<td width="50%"><img src="screenshots/ko/hero.jpg" alt=""><br><sub>리포트: 바꾼 후 이미지의 상품마다 가격 태그</sub></td>
+<td width="50%"><img src="screenshots/ko/card.jpg" alt=""><br><sub>태그를 누르면 가격, 크기, 상품 링크</sub></td>
 </tr>
 <tr>
-<td><img src="screenshots/step.jpg" alt=""><br><sub>단계마다 쓰는 상품, 맡길 곳, 기사님용 치수 도면</sub></td>
-<td align="center"><img src="screenshots/mobile.jpg" alt="" width="70%"><br><sub>휴대폰 화면</sub></td>
+<td><img src="screenshots/ko/step.jpg" alt=""><br><sub>단계마다 쓰는 상품, 맡길 곳, 기사님용 치수 도면</sub></td>
+<td align="center"><img src="screenshots/ko/mobile.jpg" alt="" width="70%"><br><sub>휴대폰 화면</sub></td>
 </tr>
 </table>
 

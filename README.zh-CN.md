@@ -8,12 +8,12 @@
 
 <table>
 <tr>
-<td width="50%"><img src="screenshots/hero.jpg" alt=""><br><sub>改造报告：改造后的图上每件商品都有价格标签</sub></td>
-<td width="50%"><img src="screenshots/try.jpg" alt=""><br><sub>放进我家看看：点沙发看价格和链接</sub></td>
+<td width="50%"><img src="screenshots/zh-CN/hero.jpg" alt=""><br><sub>放进我家看看：两款沙发切换对比，商品上带价格标签</sub></td>
+<td width="50%"><img src="screenshots/zh-CN/card.jpg" alt=""><br><sub>点沙发：价格、尺寸和商品链接</sub></td>
 </tr>
 <tr>
-<td><img src="screenshots/step.jpg" alt=""><br><sub>每一步都带用到的商品、可以找的师傅和给安装师傅的尺寸图</sub></td>
-<td align="center"><img src="screenshots/mobile.jpg" alt="" width="70%"><br><sub>手机上</sub></td>
+<td><img src="screenshots/zh-CN/step.jpg" alt=""><br><sub>每一步带用到的商品、可以找的师傅和给安装师傅的尺寸图</sub></td>
+<td align="center"><img src="screenshots/zh-CN/mobile.jpg" alt="" width="70%"><br><sub>手机上</sub></td>
 </tr>
 </table>
 
