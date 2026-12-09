@@ -19,11 +19,11 @@
 ## 安裝
 
 ```bash
-claude plugin marketplace add dealism-ai/dealism-ai-decormake-plugin
+claude plugin marketplace add dealism-ai/home-makeover
 claude plugin install home-makeover@home-makeover
 ```
 
-也可以在 Claude Code 裡輸入 `/plugin`，新增 marketplace `dealism-ai/dealism-ai-decormake-plugin` 後安裝。
+也可以在 Claude Code 裡輸入 `/plugin`，新增 marketplace `dealism-ai/home-makeover` 後安裝。
 
 更新：`claude plugin update home-makeover@home-makeover`
 

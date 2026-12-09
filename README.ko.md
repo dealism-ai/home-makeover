@@ -19,11 +19,11 @@
 ## 설치
 
 ```bash
-claude plugin marketplace add dealism-ai/dealism-ai-decormake-plugin
+claude plugin marketplace add dealism-ai/home-makeover
 claude plugin install home-makeover@home-makeover
 ```
 
-Claude Code에서 `/plugin`을 입력하고 마켓플레이스 `dealism-ai/dealism-ai-decormake-plugin`을 추가해 설치할 수도 있습니다.
+Claude Code에서 `/plugin`을 입력하고 마켓플레이스 `dealism-ai/home-makeover`을 추가해 설치할 수도 있습니다.
 
 업데이트: `claude plugin update home-makeover@home-makeover`
 

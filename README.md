@@ -19,11 +19,11 @@ A Claude Code plugin that works like an interior design consultant. Send a photo
 ## Install
 
 ```bash
-claude plugin marketplace add dealism-ai/dealism-ai-decormake-plugin
+claude plugin marketplace add dealism-ai/home-makeover
 claude plugin install home-makeover@home-makeover
 ```
 
-Or run `/plugin` inside Claude Code and add the marketplace `dealism-ai/dealism-ai-decormake-plugin`.
+Or run `/plugin` inside Claude Code and add the marketplace `dealism-ai/home-makeover`.
 
 To update: `claude plugin update home-makeover@home-makeover`
 
