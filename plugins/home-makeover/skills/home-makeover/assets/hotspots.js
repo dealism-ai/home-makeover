@@ -19,7 +19,7 @@
  * {
  *   "lang": "zh",                     // 界面文字：zh / zh-TW / en / ja / ko / es / fr / de，其他退回 en
  *   "name": "卧室",                   // 可选：房间名。整屋报告里图边上的"下一间 / 上一间"用它
- *   "currency": "¥",
+ *   "currency": "¥",                  // "원" / "円" 会自动放在数字后面（24,900원）；其他符号放前面。要强制可写 "currency_after": true
  *   "region": "CN",                   // CN / US / JP / KR / TW：决定多地区店铺（IKEA、Amazon、ニトリ……）跳哪个站
  *   "before": "bedroom.jpg",          // 原图（改造前）
  *   "render": "render-v1.jpg",        // 效果图（改造后）
@@ -63,19 +63,20 @@
  *   "price": [199, 399],              // 单价低价、高价；单一价格写 [299, 299]
  *   "store": "淘宝", "url": "https://…（核实过的商品页）",
  *   "keyword": "…（没有链接时的搜索关键词）", "search_url": "可选：拼好的当地平台搜索链接",
+ *   "in": "可选：装在哪件商品里（如 K13）。写了就不画范围，卡片显示"在 K13 里"",
  *   "image": "可选：商品图", "status": "verified / unverified / keyword", "note": "可选：一句提示"
  * 图里看不见的东西（灯泡、挂钩）不写 box / x / y，只出现在步骤和清单里。
  */
 (function () {
   var T = {
-    zh: { before: "改造前", after: "改造后", hint: "点图上的标签看价格和链接；左下角的小卡片可以切到改造前", tap: "点图上的标签看价格和链接", full: "全屏", open: "查看商品", search: "去搜索", verified: "已核实", unverified: "未能打开核实", keyword: "搜索关键词", notInRender: "图里没画出来", size: "尺寸", place: "位置", qty: "数量", price: "价格", buy: "购买", item: "物品", total: "合计", copied: "已复制关键词", close: "点空白处关闭", diy: "自己做", pro: "找师傅", either: "自己做或找师傅", time: "用时", dims: "尺寸和位置", tools: "工具", check: "做完检查", uses: "这一步用到", pros: "可以找", copyPro: "复制给师傅", copiedPro: "已复制这一步的说明，可以直接发给师傅", diagram: "示意图（点开看大图）", step: "第 {n} 步", look: "方案" },
-    "zh-TW": { before: "改造前", after: "改造後", hint: "點圖上的標籤看價格和連結；左下角的小卡片可以切到改造前", tap: "點圖上的標籤看價格和連結", full: "全螢幕", open: "查看商品", search: "去搜尋", verified: "已核實", unverified: "未能開啟核實", keyword: "搜尋關鍵字", notInRender: "圖裡沒畫出來", size: "尺寸", place: "位置", qty: "數量", price: "價格", buy: "購買", item: "品項", total: "合計", copied: "已複製關鍵字", close: "點空白處關閉", diy: "自己做", pro: "找師傅", either: "自己做或找師傅", time: "用時", dims: "尺寸和位置", tools: "工具", check: "做完檢查", uses: "這一步用到", pros: "可以找", copyPro: "複製給師傅", copiedPro: "已複製這一步的說明，可以直接傳給師傅", diagram: "示意圖（點開看大圖）", step: "第 {n} 步", look: "方案" },
-    en: { before: "Before", after: "After", hint: "Tap a tag for its price and link. The small card at the bottom left switches to the before photo", tap: "Tap a tag for its price and link", full: "Full screen", open: "View product", search: "Search", verified: "Verified", unverified: "Couldn't verify", keyword: "Search term", notInRender: "Not shown in the render", size: "Size", place: "Where", qty: "Qty", price: "Price", buy: "Buy", item: "Item", total: "Total", copied: "Search term copied", close: "Tap outside to close", diy: "DIY", pro: "Hire a pro", either: "DIY or pro", time: "Time", dims: "Sizes and positions", tools: "Tools", check: "Check when done", uses: "Used in this step", pros: "Who to hire", copyPro: "Copy for installer", copiedPro: "Step copied. You can send it to your installer", diagram: "Diagram (tap to enlarge)", step: "Step {n}", look: "Option" },
-    ja: { before: "ビフォー", after: "アフター", hint: "タグをタップすると価格とリンクが見られます。左下の小さなカードでビフォーに切り替えられます", tap: "タグをタップすると価格とリンクが見られます", full: "全画面", open: "商品を見る", search: "検索する", verified: "確認済み", unverified: "未確認", keyword: "検索ワード", notInRender: "イメージには未表示", size: "サイズ", place: "置き場所", qty: "数量", price: "価格", buy: "購入", item: "アイテム", total: "合計", copied: "検索ワードをコピーしました", close: "外側をタップで閉じる", diy: "自分でできる", pro: "業者に頼む", either: "自分でも業者でも", time: "目安時間", dims: "サイズと位置", tools: "道具", check: "終わったら確認", uses: "この手順で使うもの", pros: "頼めるところ", copyPro: "業者向けにコピー", copiedPro: "この手順の説明をコピーしました。そのまま業者に送れます", diagram: "図（タップで拡大）", step: "手順 {n}", look: "プラン" },
-    ko: { before: "바꾸기 전", after: "바꾼 후", hint: "태그를 누르면 가격과 링크가 나와요. 왼쪽 아래 작은 카드로 바꾸기 전 사진을 볼 수 있어요", tap: "태그를 누르면 가격과 링크가 나와요", full: "전체 화면", open: "상품 보기", search: "검색", verified: "확인됨", unverified: "확인 못 함", keyword: "검색어", notInRender: "이미지에 없음", size: "크기", place: "위치", qty: "수량", price: "가격", buy: "구매", item: "품목", total: "합계", copied: "검색어를 복사했어요", close: "바깥을 누르면 닫혀요", diy: "직접 하기", pro: "전문가에게 맡기기", either: "직접 또는 전문가", time: "소요 시간", dims: "치수와 위치", tools: "도구", check: "끝나면 확인", uses: "이 단계에 쓰는 것", pros: "맡길 수 있는 곳", copyPro: "기사님께 보낼 내용 복사", copiedPro: "이 단계 설명을 복사했어요. 그대로 기사님께 보내면 돼요", diagram: "도면 (누르면 크게 보기)", step: "{n}단계", look: "안" },
-    es: { before: "Antes", after: "Después", hint: "Toca una etiqueta para ver precio y enlace. La tarjeta pequeña de abajo a la izquierda muestra el antes", tap: "Toca una etiqueta para ver precio y enlace", full: "Pantalla completa", open: "Ver producto", search: "Buscar", verified: "Verificado", unverified: "No verificado", keyword: "Búsqueda", notInRender: "No aparece en la imagen", size: "Medidas", place: "Dónde", qty: "Cant.", price: "Precio", buy: "Comprar", item: "Artículo", total: "Total", copied: "Búsqueda copiada", close: "Toca fuera para cerrar", diy: "Hazlo tú", pro: "Profesional", either: "Tú o un profesional", time: "Tiempo", dims: "Medidas y posición", tools: "Herramientas", check: "Comprueba al terminar", uses: "En este paso", pros: "A quién contratar", copyPro: "Copiar para el instalador", copiedPro: "Paso copiado para enviarlo al instalador", diagram: "Esquema (toca para ampliar)", step: "Paso {n}", look: "Opción" },
-    fr: { before: "Avant", after: "Après", hint: "Touchez une étiquette pour voir le prix et le lien. La petite carte en bas à gauche affiche l'avant", tap: "Touchez une étiquette pour voir le prix et le lien", full: "Plein écran", open: "Voir le produit", search: "Rechercher", verified: "Vérifié", unverified: "Non vérifié", keyword: "Recherche", notInRender: "Absent de l'image", size: "Dimensions", place: "Où", qty: "Qté", price: "Prix", buy: "Acheter", item: "Article", total: "Total", copied: "Recherche copiée", close: "Touchez à côté pour fermer", diy: "À faire soi-même", pro: "Faire appel à un pro", either: "Soi-même ou un pro", time: "Durée", dims: "Dimensions et position", tools: "Outils", check: "À vérifier ensuite", uses: "Utilisé à cette étape", pros: "Qui contacter", copyPro: "Copier pour l'artisan", copiedPro: "Étape copiée, à envoyer à l'artisan", diagram: "Schéma (touchez pour agrandir)", step: "Étape {n}", look: "Option" },
-    de: { before: "Vorher", after: "Nachher", hint: "Tippe auf ein Etikett für Preis und Link. Die kleine Karte unten links zeigt das Vorher", tap: "Tippe auf ein Etikett für Preis und Link", full: "Vollbild", open: "Zum Produkt", search: "Suchen", verified: "Geprüft", unverified: "Nicht geprüft", keyword: "Suchbegriff", notInRender: "Nicht im Bild", size: "Maße", place: "Wo", qty: "Anz.", price: "Preis", buy: "Kaufen", item: "Artikel", total: "Summe", copied: "Suchbegriff kopiert", close: "Daneben tippen zum Schließen", diy: "Selbst machen", pro: "Profi beauftragen", either: "Selbst oder Profi", time: "Dauer", dims: "Maße und Position", tools: "Werkzeug", check: "Danach prüfen", uses: "In diesem Schritt", pros: "Wen beauftragen", copyPro: "Für Handwerker kopieren", copiedPro: "Schritt kopiert – kann an den Handwerker gehen", diagram: "Skizze (antippen zum Vergrößern)", step: "Schritt {n}", look: "Variante" }
+    zh: { inside: "在 {id} 里", before: "改造前", after: "改造后", hint: "点图上的标签看价格和链接；左下角的小卡片可以切到改造前", tap: "点图上的标签看价格和链接", full: "全屏", open: "查看商品", search: "去搜索", verified: "已核实", unverified: "未能打开核实", keyword: "搜索关键词", notInRender: "图里没画出来", size: "尺寸", place: "位置", qty: "数量", price: "价格", buy: "购买", item: "物品", total: "合计", copied: "已复制关键词", close: "点空白处关闭", diy: "自己做", pro: "找师傅", either: "自己做或找师傅", time: "用时", dims: "尺寸和位置", tools: "工具", check: "做完检查", uses: "这一步用到", pros: "可以找", copyPro: "复制给师傅", copiedPro: "已复制这一步的说明，可以直接发给师傅", diagram: "示意图（点开看大图）", step: "第 {n} 步", look: "方案" },
+    "zh-TW": { inside: "在 {id} 裡", before: "改造前", after: "改造後", hint: "點圖上的標籤看價格和連結；左下角的小卡片可以切到改造前", tap: "點圖上的標籤看價格和連結", full: "全螢幕", open: "查看商品", search: "去搜尋", verified: "已核實", unverified: "未能開啟核實", keyword: "搜尋關鍵字", notInRender: "圖裡沒畫出來", size: "尺寸", place: "位置", qty: "數量", price: "價格", buy: "購買", item: "品項", total: "合計", copied: "已複製關鍵字", close: "點空白處關閉", diy: "自己做", pro: "找師傅", either: "自己做或找師傅", time: "用時", dims: "尺寸和位置", tools: "工具", check: "做完檢查", uses: "這一步用到", pros: "可以找", copyPro: "複製給師傅", copiedPro: "已複製這一步的說明，可以直接傳給師傅", diagram: "示意圖（點開看大圖）", step: "第 {n} 步", look: "方案" },
+    en: { inside: "Inside {id}", before: "Before", after: "After", hint: "Tap a tag for its price and link. The small card at the bottom left switches to the before photo", tap: "Tap a tag for its price and link", full: "Full screen", open: "View product", search: "Search", verified: "Verified", unverified: "Couldn't verify", keyword: "Search term", notInRender: "Not shown in the render", size: "Size", place: "Where", qty: "Qty", price: "Price", buy: "Buy", item: "Item", total: "Total", copied: "Search term copied", close: "Tap outside to close", diy: "DIY", pro: "Hire a pro", either: "DIY or pro", time: "Time", dims: "Sizes and positions", tools: "Tools", check: "Check when done", uses: "Used in this step", pros: "Who to hire", copyPro: "Copy for installer", copiedPro: "Step copied. You can send it to your installer", diagram: "Diagram (tap to enlarge)", step: "Step {n}", look: "Option" },
+    ja: { inside: "{id} の中", before: "ビフォー", after: "アフター", hint: "タグをタップすると価格とリンクが見られます。左下の小さなカードでビフォーに切り替えられます", tap: "タグをタップすると価格とリンクが見られます", full: "全画面", open: "商品を見る", search: "検索する", verified: "確認済み", unverified: "未確認", keyword: "検索ワード", notInRender: "イメージには未表示", size: "サイズ", place: "置き場所", qty: "数量", price: "価格", buy: "購入", item: "アイテム", total: "合計", copied: "検索ワードをコピーしました", close: "外側をタップで閉じる", diy: "自分でできる", pro: "業者に頼む", either: "自分でも業者でも", time: "目安時間", dims: "サイズと位置", tools: "道具", check: "終わったら確認", uses: "この手順で使うもの", pros: "頼めるところ", copyPro: "業者向けにコピー", copiedPro: "この手順の説明をコピーしました。そのまま業者に送れます", diagram: "図（タップで拡大）", step: "手順 {n}", look: "プラン" },
+    ko: { inside: "{id} 안에", before: "바꾸기 전", after: "바꾼 후", hint: "태그를 누르면 가격과 링크가 나와요. 왼쪽 아래 작은 카드로 바꾸기 전 사진을 볼 수 있어요", tap: "태그를 누르면 가격과 링크가 나와요", full: "전체 화면", open: "상품 보기", search: "검색", verified: "확인됨", unverified: "확인 못 함", keyword: "검색어", notInRender: "이미지에 없음", size: "크기", place: "위치", qty: "수량", price: "가격", buy: "구매", item: "품목", total: "합계", copied: "검색어를 복사했어요", close: "바깥을 누르면 닫혀요", diy: "직접 하기", pro: "전문가에게 맡기기", either: "직접 또는 전문가", time: "소요 시간", dims: "치수와 위치", tools: "도구", check: "끝나면 확인", uses: "이 단계에 쓰는 것", pros: "맡길 수 있는 곳", copyPro: "기사님께 보낼 내용 복사", copiedPro: "이 단계 설명을 복사했어요. 그대로 기사님께 보내면 돼요", diagram: "도면 (누르면 크게 보기)", step: "{n}단계", look: "안" },
+    es: { inside: "Dentro de {id}", before: "Antes", after: "Después", hint: "Toca una etiqueta para ver precio y enlace. La tarjeta pequeña de abajo a la izquierda muestra el antes", tap: "Toca una etiqueta para ver precio y enlace", full: "Pantalla completa", open: "Ver producto", search: "Buscar", verified: "Verificado", unverified: "No verificado", keyword: "Búsqueda", notInRender: "No aparece en la imagen", size: "Medidas", place: "Dónde", qty: "Cant.", price: "Precio", buy: "Comprar", item: "Artículo", total: "Total", copied: "Búsqueda copiada", close: "Toca fuera para cerrar", diy: "Hazlo tú", pro: "Profesional", either: "Tú o un profesional", time: "Tiempo", dims: "Medidas y posición", tools: "Herramientas", check: "Comprueba al terminar", uses: "En este paso", pros: "A quién contratar", copyPro: "Copiar para el instalador", copiedPro: "Paso copiado para enviarlo al instalador", diagram: "Esquema (toca para ampliar)", step: "Paso {n}", look: "Opción" },
+    fr: { inside: "Dans {id}", before: "Avant", after: "Après", hint: "Touchez une étiquette pour voir le prix et le lien. La petite carte en bas à gauche affiche l'avant", tap: "Touchez une étiquette pour voir le prix et le lien", full: "Plein écran", open: "Voir le produit", search: "Rechercher", verified: "Vérifié", unverified: "Non vérifié", keyword: "Recherche", notInRender: "Absent de l'image", size: "Dimensions", place: "Où", qty: "Qté", price: "Prix", buy: "Acheter", item: "Article", total: "Total", copied: "Recherche copiée", close: "Touchez à côté pour fermer", diy: "À faire soi-même", pro: "Faire appel à un pro", either: "Soi-même ou un pro", time: "Durée", dims: "Dimensions et position", tools: "Outils", check: "À vérifier ensuite", uses: "Utilisé à cette étape", pros: "Qui contacter", copyPro: "Copier pour l'artisan", copiedPro: "Étape copiée, à envoyer à l'artisan", diagram: "Schéma (touchez pour agrandir)", step: "Étape {n}", look: "Option" },
+    de: { inside: "In {id}", before: "Vorher", after: "Nachher", hint: "Tippe auf ein Etikett für Preis und Link. Die kleine Karte unten links zeigt das Vorher", tap: "Tippe auf ein Etikett für Preis und Link", full: "Vollbild", open: "Zum Produkt", search: "Suchen", verified: "Geprüft", unverified: "Nicht geprüft", keyword: "Suchbegriff", notInRender: "Nicht im Bild", size: "Maße", place: "Wo", qty: "Anz.", price: "Preis", buy: "Kaufen", item: "Artikel", total: "Summe", copied: "Suchbegriff kopiert", close: "Daneben tippen zum Schließen", diy: "Selbst machen", pro: "Profi beauftragen", either: "Selbst oder Profi", time: "Dauer", dims: "Maße und Position", tools: "Werkzeug", check: "Danach prüfen", uses: "In diesem Schritt", pros: "Wen beauftragen", copyPro: "Für Handwerker kopieren", copiedPro: "Schritt kopiert – kann an den Handwerker gehen", diagram: "Skizze (antippen zum Vergrößern)", step: "Schritt {n}", look: "Variante" }
   };
 
   var css = [
@@ -311,10 +312,14 @@
     var data;
     try { data = JSON.parse(node.textContent); } catch (e) { console.error("dm-data JSON 有误", e); return; }
     var t = T[data.lang] || T.en, cur = data.currency || "", region = (data.region || "").toUpperCase();
+    // 中日文用全角冒号和括号，其他语言用半角（韩文、英文里全角符号很扎眼）
+    var cjk = /^(zh|ja)/.test(data.lang || ""), C = cjk ? "：" : ": ", PO = cjk ? "（" : " (", PC = cjk ? "）" : ")";
     grand.cur = cur;
     var room = node.getAttribute("data-room");
     function pick(sel) { return document.querySelectorAll(room ? sel + '[data-room="' + room + '"]' : sel + ":not([data-room])"); }
-    function money(v) { return cur + Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+    var after = data.currency_after != null ? !!data.currency_after : /^(원|円|元|만원)$/.test(cur);
+    grand.after = after;
+    function money(v) { var n = Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 }); return after ? n + cur : cur + n; }
     function range(lo, hi) { return lo === hi ? money(lo) : money(lo) + "–" + money(hi); }
 
     // ===== 方案（looks）=====
@@ -613,13 +618,13 @@
 
     // ===== ②③ 步骤：做法、用到的商品、服务商、示意图 =====
     function stepText(s, n) {
-      var lines = [t.step.replace("{n}", n) + "：" + (s.title || "")];
-      if (s.time) lines.push(t.time + "：" + s.time);
+      var lines = [t.step.replace("{n}", n) + C + (s.title || "")];
+      if (s.time) lines.push(t.time + C + s.time);
       if (s.how) lines.push(s.how);
-      if (s.dims && s.dims.length) { lines.push(t.dims + "："); s.dims.forEach(function (d) { lines.push("· " + d); }); }
+      if (s.dims && s.dims.length) { lines.push(t.dims + C); s.dims.forEach(function (d) { lines.push("· " + d); }); }
       var used = (s.items || []).map(itemById).filter(Boolean);
-      if (used.length) { lines.push(t.uses + "："); used.forEach(function (it) { lines.push("· " + it.name + (it.size ? "（" + it.size + "）" : "") + (it.qty > 1 ? " ×" + it.qty : "")); }); }
-      if (s.check) lines.push(t.check + "：" + s.check);
+      if (used.length) { lines.push(t.uses + C); used.forEach(function (it) { lines.push("· " + it.name + (it.size ? PO + it.size + PC : "") + (it.qty > 1 ? " ×" + it.qty : "")); }); }
+      if (s.check) lines.push(t.check + C + s.check);
       if (s.warn) lines.push(s.warn);
       return lines.join("\n");
     }
@@ -634,8 +639,8 @@
             '<span class="dm-who ' + who + '">' + t[who] + "</span>" + (s.time ? '<span class="dm-time">' + t.time + " " + esc(s.time) + "</span>" : "") + "</div>";
           var left = (s.how ? '<p class="dm-how">' + esc(s.how) + "</p>" : "") +
             (s.dims && s.dims.length ? '<div class="dm-sub">' + t.dims + '</div><ul class="dm-dims">' + s.dims.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>" : "") +
-            (s.tools ? '<div class="dm-small">' + t.tools + "：" + esc(s.tools) + "</div>" : "") +
-            (s.check ? '<div class="dm-small">' + t.check + "：" + esc(s.check) + "</div>" : "") +
+            (s.tools ? '<div class="dm-small">' + t.tools + C + esc(s.tools) + "</div>" : "") +
+            (s.check ? '<div class="dm-small">' + t.check + C + esc(s.check) + "</div>" : "") +
             (s.warn ? '<div class="dm-warnline">⚠ ' + esc(s.warn) + "</div>" : "");
           var right = s.diagram ? '<a class="dm-fig" href="' + esc(s.diagram) + '" target="_blank" rel="noopener"><img src="' + esc(s.diagram) + '" alt="" loading="lazy"><span>' + t.diagram + "</span></a>" : "";
           li.innerHTML = head + '<div class="dm-step-grid' + (right ? "" : " one") + '"><div>' + left + "</div>" + (right ? "<div>" + right + "</div>" : "") + "</div>";
@@ -685,7 +690,7 @@
         var g = document.createElement("div"); g.className = "dm-cardgrid";
         items().forEach(function (it) {
           var a = document.createElement("a"); a.className = "dm-card"; a.href = target(it); a.target = "_blank"; a.rel = "noopener";
-          a.innerHTML = cardBody(it) + (boxOf(it) ? "" : '<div class="dm-meta">' + t.notInRender + "</div>") + "</div>";
+          a.innerHTML = cardBody(it) + (boxOf(it) ? "" : '<div class="dm-meta">' + (it["in"] ? t.inside.replace("{id}", it["in"]) : t.notInRender) + "</div>") + "</div>";
           a.addEventListener("click", function () { copyKeyword(it); });
           g.appendChild(a);
         });
@@ -733,7 +738,7 @@
   function drawGrand() {
     var lo = 0, hi = 0;
     grand.rooms.forEach(function (r) { var tt = r.totals(); lo += tt.lo; hi += tt.hi; });
-    var m = function (v) { return grand.cur + Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 }); };
+    var m = function (v) { var n = Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 }); return grand.after ? n + grand.cur : grand.cur + n; };
     document.querySelectorAll(".dm-grand-total").forEach(function (el) { el.textContent = lo === hi ? m(lo) : m(lo) + "–" + m(hi); });
   }
   drawGrand();

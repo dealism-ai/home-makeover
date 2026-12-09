@@ -240,13 +240,16 @@ def T(lang, key, **kw):
 
 
 def unit_name(units):
-    return {"metric": "cm", "imperial": "in / ft", "both": "cm (in)"}.get(units, "cm")
+    return {"metric": "cm", "imperial": "in / ft", "both": "cm (in)", "taiwan": "公分（台尺）"}.get(units, "cm")
 
 
 def length(cm, units="metric", big=False):
     """把厘米格式化成显示文字。big=True 用于房间、墙这种大尺寸（英制显示为英尺 + 英寸）。"""
     if units == "metric":
         return f"{cm:.0f}"
+    if units == "taiwan":
+        # 台湾习惯：大尺寸（房间、墙、床、窗帘）附台尺（1 台尺 = 30.3 公分），小尺寸只写公分，图上不至于太挤
+        return f"{cm:.0f}（{cm / 30.3:.1f}尺）" if (big or cm >= 90) else f"{cm:.0f}"
     inches = cm / 2.54
     if big or inches >= 96:
         ft, rem = divmod(round(inches), 12)
@@ -262,6 +265,6 @@ def settings(data, args):
     """语言和单位：命令行参数优先，其次 JSON 里的 lang / units，默认中文、厘米。"""
     lang = getattr(args, "lang", None) or data.get("lang") or "zh"
     units = getattr(args, "units", None) or data.get("units") or "metric"
-    if units not in ("metric", "imperial", "both"):
+    if units not in ("metric", "imperial", "both", "taiwan"):
         units = "metric"
     return lang, units

@@ -9,7 +9,7 @@
        "复制给师傅"按钮把这一步的说明复制出来，直接发给上门安装的人。
     ③ 全部清单：折叠起来，要比价、下单时再展开。
   - 复制到用户的工作目录，文件名用用户的语言：中文「改造方案.html」，英文 makeover-plan.html，日文「模様替えプラン.html」……
-  - 页面上看得见的文字都翻译成用户的语言，<html lang> 改成对应的语言代码。下面的中文只是示例。
+  - 页面上看得见的文字都翻译成用户的语言，html 标签的 lang 属性改成对应的语言代码。下面的中文只是示例。
   - 效果图、原图、示意图和 assets/hotspots.js 放在同一个文件夹，用相对路径。
   - 商品、方案、步骤都写在 dm-data 里（JSON，字段说明见 hotspots.js 开头），页面由 hotspots.js 生成，不要手写商品表格。
     所有 {{…}} 都要替换；不需要的区块整块删掉。整屋：每个房间复制一份 <section class="room">，每间一段 dm-data，data-room 各不相同。
@@ -43,7 +43,7 @@
   table.plain { width:100%; border-collapse: collapse; background:#fff; font-size:14px; }
   table.plain th, table.plain td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
   table.plain th { background:#f3eee8; }
-  img.plan { width:100%; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  img.plan { width:100%; margin:8px 0; border:1px solid var(--line); border-radius:10px; background:#fff; }
   @media print { body { background:#fff; } h3.roomname { break-before: page; } .dm-step { break-inside: avoid; } details.list { display:block; } }
   html[lang^="ja"] body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; }
   html[lang^="ko"] body { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
@@ -86,8 +86,20 @@
   <summary>全部清单 · <span class="dm-total" data-room="{{bedroom}}"></span></summary>
   <div class="dm-table" data-room="{{bedroom}}"></div>
   <p class="note">价格为 {{查询日期}} 查询时价格；"搜索关键词"会打开当地平台的搜索结果，需要自己比价。</p>
-  <!-- 可选：整间的平面图（布局总览）。每一步的局部示意图已经在步骤里了 -->
+</details>
+
+<details class="list">
+  <summary>尺寸和布局</summary>
+  <!-- 整间的平面图和立面图（布局总览），每一步的局部示意图已经在步骤里了 -->
   <img class="plan" src="{{平面图.svg}}" alt="">
+  <img class="plan" src="{{立面图.svg}}" alt="">
+  <div class="dm-measure">
+    <p><b>{{动手前要量的尺寸}}</b></p>
+    <ul>
+      <li>{{要量什么、怎么量、量完会改变什么，例如：窗户墙的宽度——沿墙根从左墙量到右墙；超过 3.2 米就换 160 宽的窗帘}}</li>
+    </ul>
+    <p class="note">{{尺寸是照片估算的，量过再下单。没有卷尺可以步测或数地砖}}</p>
+  </div>
 </details>
 
 <script type="application/json" class="dm-data" data-room="{{bedroom}}">

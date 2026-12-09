@@ -1,6 +1,6 @@
 # 台湾：家居购物平台（2026-12 实测）
 
-**能自动核实（标题+价格）**：PChome（另有公开搜索 API：`https://ecshweb.pchome.com.tw/search/v4.3/all/results?q={kw}&page=1` 直接回 JSON）、Yahoo 购物中心 / 拍卖、IKEA 台湾（商品页和分类页）、NITORI。看出口 IP：momo、特力屋、博客来（WebFetch 能过）。
+**能自动核实（标题+价格）**：PChome（另有公开搜索 API：`https://ecshweb.pchome.com.tw/search/v4.3/all/results?q={kw}&page=1` 直接回 JSON）、Yahoo 购物中心 / 拍卖、IKEA 台湾（商品页和分类页）、NITORI（官网搜索是前端渲染抓不到，走 PChome 上的 NITORI 官方店核实）。看出口 IP：momo、特力屋、博客来（WebFetch 能过）。
 **不能**：蝦皮（空壳+验证）、樂天（安全验证）、酷澎、露天（403）。
 **不要用**：easyhouse.com.tw（原生活工场域名，现转址到博弈网站）。
 
@@ -12,7 +12,7 @@
 | 酷澎 Coupang | `https://www.tw.coupang.com/search?q={kw}`（格式未验证） | 2026 上半年流量 +108%，第 4 |
 | Yahoo 购物中心 | `https://tw.buy.yahoo.com/search/product?p={kw}` | 品牌寝具窗帘；可核实 |
 | IKEA 台湾 | `https://www.ikea.com.tw/zh/search?q={kw}`（搜索页 JS；分类页可抓） | 大件、收纳、布品、灯、地毯；租屋小坪数首选；可核实 |
-| NITORI 宜得利 | `https://www.nitori-net.tw/search?keyword={kw}` | 窗帘（遮光 1/2/3 级、简易定制）、寝具、收纳、床垫；可核实 |
+| NITORI 宜得利 | `https://www.nitori-net.tw/search?keyword={kw}` | 窗帘（遮光 1/2/3 级、简易定制）、寝具、收纳、床垫；官网抓不到，核实和给链接都用 PChome 的 NITORI 官方店商品页 |
 | 無印良品 | `https://shop.muji.tw/V2/Search?q={kw}&shopId=41566` | PP 收纳、木柜、寝具；中价偏高 |
 | HOLA 和乐家居 | `https://www.hola.com.tw/search?q={kw}`（格式未验证） | 软装、寝具、收纳（特力集团） |
 | 特力屋 | `https://www.trplus.com.tw/search?q={kw}` | 油漆（得利、虹牌、立邦）、五金、灯具、卫浴；有安装 |
@@ -37,3 +37,7 @@
 | 特力屋管家 | 免費到府評估：燈具、小修繕 | `https://www.trplus.com.tw/` | 官網不標價 |
 
 **默認**：窗簾軌道 / 桿 → PRO360；家具組裝 → IKEA 官方，非 IKEA 用 PRO360；燈具 / 小水電 → PRO360「燈具安裝」或特力屋管家；油漆 → PRO360；搬大件 → PRO360 moving。
+
+**核实 PChome 商品**（2026-12 复测）：以前用的 `ecapi-cdn.pchome.com.tw/ecshop/prodapi/v2/prod/…` 现在回 200 但内容是空的，**不要再用**。直接抓商品页 `https://24h.pchome.com.tw/prod/{商品编号}`，看 `<title>` 和页面里的 `"price"`；找商品用上面的搜索 API v4.3（仍可用）。
+**IKEA 台湾**：`/en/` 页面换成 `/zh/` 就能用；分类路径写错时会悄悄跳回首页且返回 200（WebSearch 给的旧商品网址也常这样），要看最终页面标题。常用分类路径（2026-12 实测）：地毯 `/zh/products/home-furnishing-rugs/rugs`、落地灯 `/zh/products/luminaires/floor-lamps`、灯泡 `/zh/products/light-sources-and-smart-lighting/light-sources`、收纳盒 `/zh/products/boxes-and-organisers/boxes-and-baskets`。
+**品名会骗人**：IKEA TÄRNABY 桌灯的名字像蘑菇灯，打开商品图其实是玻璃罩油灯造型——一定看商品图，不只看标题。

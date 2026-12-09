@@ -10,7 +10,7 @@
 | 楽天市場 | `https://search.rakuten.co.jp/search/mall/{kw}/` | 最常用 EC（77%）；窗帘、地毯、寝具、观叶植物、壁纸专门店最多 |
 | Amazon.co.jp | `https://www.amazon.co.jp/s?k={kw}` | 收纳、照明、DIY 工具、突っ張り棒、ピンフック等小件最快 |
 | Yahoo!ショッピング | `https://shopping.yahoo.co.jp/search?p={kw}` | 第三大，结构类似楽天，PayPay 返点 |
-| ニトリ | `https://www.nitori-net.jp/ec/keyword/{kw}/`（`/ec/search/?q=` 是空壳） | "お値段以上"；大件、定制窗帘、Nウォーム寝具、收纳；默认首选 |
+| ニトリ | 没有能用的搜索链接（`/ec/keyword/{kw}/` 只对站内预设词有效，其他词返回 410；`/ec/search/?q=` 是空壳）：只给核实过的商品页，找不到就改用楽天的关键词 | "お値段以上"；大件、定制窗帘、Nウォーム寝具、收纳；默认首选 |
 | IKEA Japan | `https://www.ikea.com/jp/ja/search/?q={kw}` | 北欧平价，要自己组装 |
 | LOWYA | `https://www.low-ya.com/goods?keyword={kw}` | 网红设计家具，性价比 |
 | unico | `https://www.unico-fan.co.jp/search?q={kw}` | 都市自然复古风，中–中高 |
@@ -38,3 +38,5 @@
 | ANYTIMES | 附近的人帮忙组装 IKEA 等 | `https://www.any-times.com/ikea` | 3,500円〜 |
 
 **默认**：家具組立 → くらしのマーケット（买ニトリ / IKEA 就加官方组装）；カーテンレール → くらしのマーケット blind-install；テレビ壁掛け → くらしのマーケット或ミツモア；照明・电气工事要有電気工事士资格，用ミツモア找；塗装、大型家具移動 → ミツモア便利屋。
+
+**核实ニトリ商品页时**（2026-12 实测）：页面里的 JSON-LD 有好几组 offer（同系列不同尺寸 / 颜色、关联商品），第一个 `price` 常常不是这件。要在 `hasVariant` 里找和 URL 里商品编号一致的那一个，读它的 `price` 和 `availability`；标题对上了但这个规格是 SoldOut 的，不能给。IKEA Japan、ニトリ的运费另算，清单里写"送料別"。

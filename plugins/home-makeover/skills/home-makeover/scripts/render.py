@@ -9,8 +9,8 @@
     python3 render.py --image render.jpg --prompt "Make the rug smaller ..." --out render2.jpg   # 在上一张基础上继续改
 
 选哪家（--provider，默认 auto：按下面的顺序找到哪个 key 用哪个）：
-    openrouter  环境变量 OPENROUTER_API_KEY   默认模型 google/gemini-3.1-flash-image-preview
-    gemini      环境变量 GEMINI_API_KEY 或 GOOGLE_API_KEY   默认模型 gemini-3.1-flash-image-preview
+    openrouter  环境变量 OPENROUTER_API_KEY   默认模型 google/gemini-2.5-flash-image
+    gemini      环境变量 GEMINI_API_KEY 或 GOOGLE_API_KEY   默认模型 gemini-2.5-flash-image
     openai      环境变量 OPENAI_API_KEY       默认模型 gpt-image-1
     fal         环境变量 FAL_KEY              默认模型 fal-ai/flux-pro/kontext（擅长保留结构改图；只吃一张图，--ref 会被忽略）
     custom      任何兼容 OpenAI 图像编辑接口（/v1/images/edits）的服务，国内很多服务都兼容：
@@ -42,8 +42,8 @@ LONG_EDGE = 1600
 TIMEOUT = 180
 
 DEFAULT_MODELS = {
-    "openrouter": "google/gemini-3.1-flash-image-preview",
-    "gemini": "gemini-3.1-flash-image-preview",
+    "openrouter": "google/gemini-2.5-flash-image",
+    "gemini": "gemini-2.5-flash-image",
     "openai": "gpt-image-1",
     "fal": "fal-ai/flux-pro/kontext",
     "custom": None,

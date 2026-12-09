@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from xml.sax.saxutils import escape as xml_escape
 
 
 def blocks(path, room):
@@ -117,9 +118,9 @@ def main():
             cx, cy = ox + it["x"] / 100 * w, oy + it["y"] / 100 * h
             parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#b0683a" stroke="#fff" stroke-width="{r/5}"/>')
             parts.append(f'<text x="{cx}" y="{cy + r*0.38}" font-size="{r*1.05}" font-family="Helvetica" font-weight="700" '
-                         f'text-anchor="middle" fill="#fff">{it["id"]}</text>')
+                         f'text-anchor="middle" fill="#fff">{xml_escape(str(it["id"]))}</text>')
             parts.append(f'<text x="{cx + r*1.3}" y="{cy + r*0.35}" font-size="{r*0.9}" font-family="PingFang SC, Helvetica" '
-                         f'fill="#fff" stroke="#000" stroke-width="{r/9}" paint-order="stroke">{it.get("name","")[:16]}</text>')
+                         f'fill="#fff" stroke="#000" stroke-width="{r/9}" paint-order="stroke">{xml_escape((it.get("short") or it.get("name", ""))[:16])}</text>')
         parts.append("</svg>")
         out = a.out if len(datas) == 1 else re.sub(r"(\.\w+)$", f"-{i+1}\\1", a.out)
         svg_path = os.path.splitext(out)[0] + ".svg"

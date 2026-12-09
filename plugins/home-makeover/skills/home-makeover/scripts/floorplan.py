@@ -8,7 +8,7 @@
     python3 floorplan.py layout.json -o plan.svg --lang en --units imperial
 
 多语言：--lang zh / en / ja / ko / es / fr / de（或 JSON 顶层写 "lang"）；图上的说明、图例和报告跟着换语言，
-家具标签（label）和房间名由你按用户的语言写。单位：--units metric / imperial / both（或 JSON 写 "units"）；
+家具标签（label）和房间名由你按用户的语言写。单位：--units metric / imperial / both / taiwan（公分附台尺）（或 JSON 写 "units"）；
 JSON 里永远用厘米，只在显示时换算（英制：家具和间距用英寸，房间尺寸用英尺 + 英寸）。
 
 layout.json 格式（单位 cm，原点在房间左上角，x 向右、y 向下）：
@@ -32,8 +32,14 @@ layout.json 格式（单位 cm，原点在房间左上角，x 向右、y 向下�
 - wall: top / bottom / left / right；offset 是门窗离该墙起点（左端或上端）的距离。
 - items 都是不旋转的矩形；需要转 90° 时直接交换 w 和 d。
 - new: true 的家具会高亮，表示这次要买 / 评估的那件。
+- fixed: true：原有、这次不动的家具或固定橱柜。两件都是 fixed 时它们之间的间距只标数字，不报红（不强行改用户已有的布局）。
+- min_gap（单件）：这件东西自己的合适间距，比如茶几写 40（沙发到茶几 40–45 本来就对），和它有关的间距按这个判断。
 - snug: true：本来就该紧挨着的家具（床头柜贴床、衣柜贴墙角），和它有关的小间距不标红，免得用户误以为是问题。
 - rug: true 的是地毯：画在家具下面（虚线框），不参与间距和重叠计算。用来表示地毯压在床或沙发下面多少。
+  `--focus` 地毯时（"第 N 步：铺地毯"），它会当普通家具量离墙、离家具的距离，但不按通道宽度报红。
+- 门 "type": "sliding"：推拉门 / 移门（日本的引き戸、美国的阳台推拉门），不画开启范围。
+- 家具 "shape": "round"：圆桌、圆凳、圆形地毯，画成圆 / 椭圆。
+- 有 "id" 的东西，标签自动带上编号（"K1 沙发"），label 里不用再写编号。
 - open_sides：不是墙的边（通向餐区、开放厨房、走廊），可选 top / bottom / left / right。开放边画成虚线，
   不计算"到墙"的距离——那一侧的真实通道要靠把邻近家具（餐椅、餐桌）也作为 item 画进来算。
 - 多房间（整屋）：顶层写 {"name": "全屋平面", "min_gap": 80, "rooms": [ {...}, {...} ]}，每个房间就是上面的单房间格式，
@@ -109,8 +115,10 @@ def wall_segment(wall, offset, width, W, D):
 
 
 def door_blocks(door, W, D):
-    """门开启时扫过的方形区域（用于检查有没有家具挡门）。"""
+    """门开启时扫过的方形区域（用于检查有没有家具挡门）。推拉门（"type": "sliding"）不占开启范围。"""
     w, o, wall = door["width"], door["offset"], door["wall"]
+    if door.get("type") == "sliding":
+        return None
     inward = door.get("swing", "in") == "in"
     if not inward:
         return None
@@ -131,13 +139,19 @@ def draw_room(data, OX, OY, min_gap, lang="zh", units="metric", focus=None):
     """画一个房间，返回 (svg 片段, 报告行)。OX/OY 是这个房间左上角在画布上的像素位置。"""
     room = data["room"]
     W, D = room["width"], room["depth"]
-    rugs = [i for i in data.get("items", []) if i.get("rug")]
-    items = [i for i in data.get("items", []) if not i.get("rug")]
+    focus = focus or set()
+    _f = lambda it: str(it.get("id", "")) in focus or it.get("label") in focus
+    # 地毯平时画在最底层、不参与间距计算；这一步要摆的正是地毯时（--focus 地毯），把它当普通家具量距离
+    rugs = [i for i in data.get("items", []) if i.get("rug") and not (focus and _f(i))]
+    items = [i for i in data.get("items", []) if not i.get("rug") or (focus and _f(i))]
+    for i in items + rugs:  # 标签带编号（"K1 沙发"），和清单、步骤里的编号对得上
+        if i.get("id") and not str(i["label"]).startswith(str(i["id"])):
+            i["label"] = f'{i["id"]} {i["label"]}'
+
     L = lambda cm, big=False: length(cm, units, big)
     name_of = lambda o: T(lang, o) if o in ("wall_L", "wall_R", "wall_T", "wall_B") else o
     px = lambda v: v * SCALE + OX
     py = lambda v: v * SCALE + OY
-    focus = focus or set()
     is_focus = lambda it: not focus or str(it.get("id", "")) in focus or it.get("label") in focus
     focus_labels = set(i["label"] for i in items if is_focus(i))
 
@@ -146,7 +160,7 @@ def draw_room(data, OX, OY, min_gap, lang="zh", units="metric", focus=None):
         f'{L(W, True)}×{L(D, True)}</text>',
         f'<rect x="{px(0)}" y="{py(0)}" width="{W*SCALE}" height="{D*SCALE}" fill="#FAF8F5"/>',
     ]
-    open_sides = data.get("open_sides", [])
+    open_sides = data.get("open_sides") or room.get("open_sides", [])  # 写在顶层或 room 里都认
     room["open_sides"] = open_sides
     sides = {"top": (0, 0, W, 0), "bottom": (0, D, W, D), "left": (0, 0, 0, D), "right": (W, 0, W, D)}
     for side, (x1, y1, x2, y2) in sides.items():
@@ -179,20 +193,34 @@ def draw_room(data, OX, OY, min_gap, lang="zh", units="metric", focus=None):
         if rg["x"] < 0 or rg["y"] < 0 or rg["x"] + rg["w"] > W or rg["y"] + rg["d"] > D:
             report.append(T(lang, "out_of_room", a=rg["label"]))
 
-    for it in items:
+    items_draw = sorted(items, key=lambda i: 0 if i.get("rug") else 1)  # 地毯先画，家具压在上面
+    for it in items_draw:
         if focus and not is_focus(it):  # 不是这一步的东西：淡色虚线，只写名字
-            svg.append(f'<rect x="{px(it["x"])}" y="{py(it["y"])}" width="{it["w"]*SCALE}" height="{it["d"]*SCALE}" '
-                       'fill="#F2EFEA" stroke="#C9C3BA" stroke-width="1.2" stroke-dasharray="4 3" rx="3"/>')
+            if it.get("shape") == "round":
+                svg.append(f'<ellipse cx="{px(it["x"] + it["w"] / 2)}" cy="{py(it["y"] + it["d"] / 2)}" rx="{it["w"]*SCALE/2}" ry="{it["d"]*SCALE/2}" '
+                           'fill="#F2EFEA" stroke="#C9C3BA" stroke-width="1.2" stroke-dasharray="4 3"/>')
+            else:
+                svg.append(f'<rect x="{px(it["x"])}" y="{py(it["y"])}" width="{it["w"]*SCALE}" height="{it["d"]*SCALE}" '
+                           'fill="#F2EFEA" stroke="#C9C3BA" stroke-width="1.2" stroke-dasharray="4 3" rx="3"/>')
             svg.append(f'<text x="{px(it["x"] + it["w"] / 2)}" y="{py(it["y"] + it["d"] / 2)}" text-anchor="middle" '
                        f'dominant-baseline="middle" fill="#AAA">{esc(it["label"])}</text>')
             continue
         hi = it.get("new") or focus
         fill = "#F5D9B8" if hi else "#E3DED6"
+        if it.get("rug"):  # 地毯半透明，压在它上面的茶几、床脚还看得见
+            fill = fill + '" fill-opacity="0.55' 
         stroke = "#C0703A" if hi else "#777"
-        svg.append(f'<rect x="{px(it["x"])}" y="{py(it["y"])}" width="{it["w"]*SCALE}" height="{it["d"]*SCALE}" '
-                   f'fill="{fill}" stroke="{stroke}" stroke-width="2" rx="3"/>')
+        if it.get("shape") == "round":  # 圆桌、圆凳、圆形地毯：画成椭圆
+            svg.append(f'<ellipse cx="{px(it["x"] + it["w"] / 2)}" cy="{py(it["y"] + it["d"] / 2)}" rx="{it["w"]*SCALE/2}" ry="{it["d"]*SCALE/2}" '
+                       f'fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
+        else:
+            svg.append(f'<rect x="{px(it["x"])}" y="{py(it["y"])}" width="{it["w"]*SCALE}" height="{it["d"]*SCALE}" '
+                       f'fill="{fill}" stroke="{stroke}" stroke-width="2" rx="3"/>')
         cx, cy = px(it["x"] + it["w"] / 2), py(it["y"] + it["d"] / 2)
-        svg.append(f'<text x="{cx}" y="{cy}" text-anchor="middle" dominant-baseline="middle">{esc(it["label"])}</text>')
+        if it.get("rug"):  # 地毯中间常压着茶几：名字写在左下角
+            svg.append(f'<text x="{px(it["x"])+8}" y="{py(it["y"]+it["d"])-8}" font-weight="600">{esc(it["label"])}</text>')
+        else:
+            svg.append(f'<text x="{cx}" y="{cy}" text-anchor="middle" dominant-baseline="middle">{esc(it["label"])}</text>')
         out = ((it["x"] < 0 and "left" not in open_sides) or (it["y"] < 0 and "top" not in open_sides)
                or (it["x"] + it["w"] > W and "right" not in open_sides) or (it["y"] + it["d"] > D and "bottom" not in open_sides))
         if out:
@@ -220,7 +248,7 @@ def draw_room(data, OX, OY, min_gap, lang="zh", units="metric", focus=None):
             return False
         kind, s, e, m = line
         for c in items:
-            if c is a or c["label"] == other:
+            if c is a or c["label"] == other or c.get("rug"):  # 地毯在家具下面，不算"中间隔着东西"
                 continue
             if kind == "h" and c["y"] < m < c["y"] + c["d"] and c["x"] < e and c["x"] + c["w"] > s:
                 return True
@@ -231,23 +259,29 @@ def draw_room(data, OX, OY, min_gap, lang="zh", units="metric", focus=None):
     for a, other, g, line in gaps(items, room):
         if focus and a["label"] not in focus_labels and other not in focus_labels:
             continue  # 这一步只标和要装的东西有关的距离
+        o_item = next((i for i in items if i["label"] == other), {})
         if g < 0:
-            report.append(T(lang, "overlap", a=a["label"], b=name_of(other)))
+            if not (a.get("rug") or o_item.get("rug")):  # 家具压在地毯上是本来就该这样，不算重叠
+                report.append(T(lang, "overlap", a=a["label"], b=name_of(other)))
             continue
         # 离墙小于 20 视为贴墙，大于 250 视为开阔，都不标；中间隔着家具的也不标。家具之间的小间距一定要标——那往往就是问题
         is_wall = other in ("wall_L", "wall_R", "wall_T", "wall_B")
         if (is_wall and g < 20) or g == 0 or g > 250 or line is None or blocked(line, a, other):
             continue
-        snug = a.get("snug") or any(i.get("snug") for i in items if i["label"] == other)
-        color = "#C0392B" if g < min_gap and not snug else "#2E7D32"
-        if line[0] == "d" and (g >= min_gap or snug):
+        snug = (a.get("snug") or a.get("rug") or o_item.get("snug") or o_item.get("rug")  # 地毯边上不是通道，不按通道宽度报红
+                or (a.get("fixed") and o_item.get("fixed")))  # 两件都是原有、这次不动的：只标数字，不报红
+        # 单件可以写自己的 min_gap（茶几 40：沙发到茶几 40–45 本来就对），和它有关的间距按较小的那个判断
+        need = min([v for v in (a.get("min_gap"), o_item.get("min_gap")) if v is not None] or [min_gap])
+        tight = g < need and not snug
+        color = "#C0392B" if tight else "#2E7D32"
+        if line[0] == "d" and not tight:
             continue  # 斜对角的宽松间距不画，免得满图交叉线；只有挤的才标出来
         if line[0] == "d":
             _, x1, y1, x2, y2 = line
             svg.append(f'<line x1="{px(x1)}" y1="{py(y1)}" x2="{px(x2)}" y2="{py(y2)}" stroke="{color}" stroke-width="1.5" stroke-dasharray="3 3"/>')
             svg.append(label(px((x1+x2)/2)+5, py((y1+y2)/2), f"{L(g)}↗", color, "start"))
             report.append(T(lang, "gap", a=a["label"], b=name_of(other), g=L(g)) + T(lang, "diag")
-                          + (T(lang, "below", m=L(min_gap)) if g < min_gap else ""))
+                          + (T(lang, "below", m=L(need)) if tight else ""))
             continue
         kind, s, e, m = line
         if kind == "h":
@@ -257,7 +291,7 @@ def draw_room(data, OX, OY, min_gap, lang="zh", units="metric", focus=None):
             svg.append(f'<line x1="{px(m)}" y1="{py(s)}" x2="{px(m)}" y2="{py(e)}" stroke="{color}" stroke-width="1.5"/>')
             svg.append(label(px(m)+5, py((s+e)/2)+5, L(g), color, "start"))
         report.append(T(lang, "gap", a=a["label"], b=name_of(other), g=L(g))
-                      + (T(lang, "below", m=L(min_gap)) if g < min_gap else ""))
+                      + (T(lang, "below", m=L(need)) if tight else ""))
 
     return svg, report
 
@@ -267,7 +301,7 @@ def main():
     ap.add_argument("layout")
     ap.add_argument("-o", "--out", default="plan.svg")
     ap.add_argument("--lang", help="zh / zh-TW / en / ja / ko / es / fr / de（默认取 JSON 里的 lang，再默认 zh）")
-    ap.add_argument("--units", choices=["metric", "imperial", "both"], help="显示单位（JSON 里永远写厘米）")
+    ap.add_argument("--units", choices=["metric", "imperial", "both", "taiwan"], help="显示单位（JSON 里永远写厘米）")
     ap.add_argument("--focus", help="只突出这一步要摆的东西（逗号分隔的 id 或 label）：其他家具变淡，只标和它有关的距离")
     ap.add_argument("--title", help="图的标题（例如「第 3 步：摆地毯」）")
     args = ap.parse_args()
@@ -280,8 +314,12 @@ def main():
     rooms = data["rooms"] if "rooms" in data else [dict(data, origin=[0, 0])]
     max_x = max(r["origin"][0] + r["room"]["width"] for r in rooms)
     max_y = max(r["origin"][1] + r["room"]["depth"] for r in rooms)
-    top = PAD + 20
+    top = PAD + 20 + (22 if data.get("estimated") and (args.title or ("rooms" in data and data.get("name"))) else 0)
     legend = T(lang, "legend_plan", u=unit_name(units), m=length(min_gap, units))
+    all_doors = [d for r in rooms for d in r.get("doors", [])]
+    if not any(d.get("type") != "sliding" and d.get("swing", "in") == "in" for d in all_doors):
+        parts = legend.split(" · ")
+        legend = " · ".join(parts[:2] + parts[3:])  # 没有内开门时去掉"虚线框 = 门开启范围"
     text_w = sum(13 if ord(ch) > 0x2E80 else 7 for ch in legend)  # 中日韩文字约是拉丁字母的两倍宽
     canvas_w = max(max_x * SCALE + 2 * PAD, text_w + 2 * PAD)
     svg = [
@@ -289,8 +327,9 @@ def main():
         f'font-family="{FONT}" font-size="12">',
         '<rect width="100%" height="100%" fill="#fff"/>',
     ]
-    if data.get("estimated"):
-        svg.append(f'<text x="{max_x*SCALE+PAD}" y="26" text-anchor="end" fill="#C0703A">{esc(T(lang, "estimated"))}</text>')
+    if data.get("estimated"):  # 有标题时放到标题下一行，免得重叠
+        ey = 46 if (args.title or ("rooms" in data and data.get("name"))) else 26
+        svg.append(f'<text x="{PAD if ey == 46 else max_x*SCALE+PAD}" y="{ey}" text-anchor="{"start" if ey == 46 else "end"}" fill="#C0703A">{esc(T(lang, "estimated"))}</text>')
     if args.title or ("rooms" in data and data.get("name")):
         svg.append(f'<text x="{PAD}" y="26" font-size="17" font-weight="700">{esc(args.title or data["name"])}</text>')
     report, doors = [], []
@@ -301,7 +340,7 @@ def main():
         report += rep + [""]
     svg += doors  # 门洞最后画，免得被相邻房间的墙盖住
     svg.append(f'<text x="{PAD}" y="{max_y*SCALE+top+PAD+20}" fill="#666">'
-               f'{esc(T(lang, "legend_plan", u=unit_name(units), m=length(min_gap, units)))}</text>')
+               f'{esc(legend)}</text>')
     svg.append("</svg>")
 
     with open(args.out, "w", encoding="utf-8") as f:

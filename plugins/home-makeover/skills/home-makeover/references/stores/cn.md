@@ -10,7 +10,7 @@
 | 京东 | `https://search.jd.com/Search?keyword={kw}&enc=utf-8` | 大件送装一体、品牌灯具、五金工具、涂料；售后稳 |
 | 拼多多 | `https://mobile.yangkeduo.com/search_result.html?search_key={kw}` | 低价收纳、小饰品、绿植、床品（基本要在 App 里用） |
 | 抖音商城 | `https://www.douyin.com/search/{kw}?type=goods` | 直播爆款沙发、床垫、氛围灯；增长最快 |
-| 宜家中国 | `https://www.ikea.cn/cn/zh/search/?q={kw}` | 板式家具、收纳、窗帘、灯、地毯；尺寸齐全；唯一能核实 |
+| 宜家中国 | `https://www.ikea.cn/cn/zh/search/?q={kw}` | 板式家具、收纳、窗帘、灯、地毯；尺寸齐全；唯一能核实。线上下单的配送时长和运费因城市而异，没有核实过，以结算页为准 |
 | 苏宁 | `https://search.suning.com/{kw}/` | 品牌家纺窗帘，影响力弱 |
 
 **品类默认**：大件家具 京东 / 天猫品牌旗舰店 / 宜家；布艺床品、窗帘、地毯、灯具 淘宝·天猫（窗帘按尺寸定制只有淘宝成熟）；收纳 宜家 / 拼多多；绿植 淘宝；五金油漆 京东（立邦、多乐士自营）/ 淘宝（冷门配件）。
