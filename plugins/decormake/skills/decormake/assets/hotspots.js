@@ -285,7 +285,7 @@
   };
   var GUESS = [
     ["bulb", /灯泡|燈泡|bulb|電球|전구/i],
-    ["textile", /被|枕|床包|床品|四件套|床组|床組|毯|blanket|throw|duvet|pillow|cushion|sheet|クッション|布団|カバー|이불|쿠션|담요|침구/i],
+    ["textile", /被|枕|床包|床品|四件套|床组|床組|毯|桌布|桌巾|blanket|throw|duvet|pillow|cushion|sheet|bedding|tablecloth|クッション|布団|カバー|ブランケット|クロス|ラグケット|이불|쿠션|담요|침구|테이블보|블랭킷/i],
     ["curtain", /窗帘|窗簾|curtain|blind|drape|カーテン|커튼|블라인드/i],
     ["sofa", /沙发|沙發|sofa|couch|ソファ|소파/i],
     ["bed", /床|bed|ベッド|침대/i],

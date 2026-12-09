@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DecorMake 报告示例</title>
+<style>
+  *{box-sizing:border-box} body{margin:0}
+  /* 布局：一段说明 + 一组房间卡片（效果图缩略图、语言、场景），点卡片打开那份报告 */
+  :root {
+    --bg: #efedea; --card: #ffffff; --ink: #2b2622; --muted: #7a716a; --line: #e4ded7; --chip: #f3f0ec; --accent: #2b2622; --accent-ink: #ffffff;
+    --display: "Space Grotesk", -apple-system, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif;
+    --body: "Inter", -apple-system, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #1b1917; --card: #262320; --ink: #f1ece6; --muted: #a39a91; --line: #3a3531; --chip: #312d29; --accent: #f1ece6; --accent-ink: #1b1917; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #1b1917; --card: #262320; --ink: #f1ece6; --muted: #a39a91; --line: #3a3531; --chip: #312d29; --accent: #f1ece6; --accent-ink: #1b1917; color-scheme: dark }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--body); }
+  main { max-width: 1040px; margin: 0 auto; padding-block: 40px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1 { font-family: var(--display); font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+  .lead { color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  a.card { display: flex; flex-direction: column; background: var(--card); border-radius: 24px; overflow: hidden; color: inherit; text-decoration: none;
+    box-shadow: 0 1px 2px rgba(40,30,20,.05), 0 10px 28px rgba(40,30,20,.07); transition: transform .2s; }
+  a.card:hover { transform: translateY(-2px); }
+  a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .shot { position: relative; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; background: var(--chip); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot .frame { position: absolute; inset: 5%; border: 2px solid rgba(255,255,255,.9); border-radius: 16px; pointer-events: none; }
+  .shot .lang { position: absolute; left: 12px; top: 12px; font-size: 12px; padding: 5px 11px; border-radius: 999px; color: #fff;
+    background: rgba(36,30,26,.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .body b { font-family: var(--display); font-size: 17px; line-height: 1.35; }
+  .body span { color: var(--muted); font-size: 13.5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tags i { font-style: normal; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+  .how { margin-top: 32px; background: var(--card); border-radius: 22px; padding: 18px 20px; color: var(--muted); font-size: 14px; }
+  .how b { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+</head>
+<body>
+<main>
+  <h1>DecorMake 改造报告示例</h1>
+  <p class="lead">同一套报告界面，在四种语言下的样子，以及"贴商品链接放进我家看看"的对比页。每份都用真实房间照片和真实商品，点开就是用户拿到的那一页。</p>
+
+  <div class="grid">
+    <a class="card" href="zh-tw/report.html">
+      <div class="shot"><img src="zh-tw/render-v2.jpg" alt=""><span class="frame"></span><span class="lang">繁體中文 · 台灣</span></div>
+      <div class="body"><b>租屋臥室改造</b><span>換布品和一盞暖光，不打孔、可復原</span>
+        <div class="tags"><i>5 個步驟</i><i>2 個方案切換</i><i>NT$</i></div></div>
+    </a>
+    <a class="card" href="ja/report.html">
+      <div class="shot"><img src="ja/render-v1.jpg" alt=""><span class="frame"></span><span class="lang">日本語 · 日本</span></div>
+      <div class="body"><b>賃貸ワンルームの模様替え</b><span>柄を減らして落ち着いた部屋に、原状回復できる方法だけ</span>
+        <div class="tags"><i>3 手順</i><i>ニトリ・IKEA・楽天</i><i>円</i></div></div>
+    </a>
+    <a class="card" href="ko/report.html">
+      <div class="shot"><img src="ko/render-v1.jpg" alt=""><span class="frame"></span><span class="lang">한국어 · 한국</span></div>
+      <div class="body"><b>월세 원룸 인테리어</b><span>아늑하고 정돈된 방으로, 타공 없이 원상복구 가능</span>
+        <div class="tags"><i>3단계</i><i>IKEA·오늘의집·다이소</i><i>원</i></div></div>
+    </a>
+    <a class="card" href="en/report.html">
+      <div class="shot"><img src="en/render-v2.jpg" alt=""><span class="frame"></span><span class="lang">English</span></div>
+      <div class="body"><b>Rental bedroom makeover</b><span>New textiles and a warm lamp, no holes, fully reversible</span>
+        <div class="tags"><i>5 steps</i><i>2 options</i><i>Installer copy</i></div></div>
+    </a>
+    <a class="card" href="try/report.html">
+      <div class="shot"><img src="try/try-S1.jpg" alt=""><span class="frame"></span><span class="lang">简体中文 · 放进我家看看</span></div>
+      <div class="body"><b>两款沙发放进客厅对比</b><span>贴两个宜家链接，各出一张放进房间的效果图，切换比较、点沙发看价格</span>
+        <div class="tags"><i>¥4,499 vs ¥2,799</i><i>尺寸核算</i></div></div>
+    </a>
+  </div>
+
+  <p class="how"><b>怎么看：</b>点图上的标签看价格和链接；左下角的小卡片切到改造前；有几个方案时，图下方的按钮可以切换；往下是每一步怎么做、用到的商品、可以找的师傅和尺寸示意图。效果图为示意，商品价格为 2026-12-07 查询时价格。</p>
+</main>
+
+</body>
+</html>
