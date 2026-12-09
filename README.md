@@ -4,6 +4,19 @@
 
 A Claude Code plugin that works like an interior design consultant. Send a photo of a room, a corner, a piece of furniture or an inspiration picture, and it tells you whether the idea works and how to do it. You get a render of your own room, real shopping links, floor plans and elevations, steps, cost and time.
 
+## Preview
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/hero.jpg" alt=""><br><sub>The report: every product in the after picture is tagged with its price</sub></td>
+<td width="50%"><img src="screenshots/try.jpg" alt=""><br><sub>Try a product in your room: tap the sofa for price and link</sub></td>
+</tr>
+<tr>
+<td><img src="screenshots/step.jpg" alt=""><br><sub>Each step lists the products it uses, who to hire and a measured diagram for the installer</sub></td>
+<td align="center"><img src="screenshots/mobile.jpg" alt="" width="70%"><br><sub>On a phone</sub></td>
+</tr>
+</table>
+
 ## Install
 
 ```bash

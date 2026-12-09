@@ -4,6 +4,19 @@
 
 一个像室内设计顾问一样工作的 Claude Code 插件。发一张房间、角落、家具或灵感图的照片，它会告诉你合不合适、具体怎么做：基于你自己房间的效果图、真实购买链接、平面图和立面图、做法、花费和工期。
 
+## 效果预览
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/hero.jpg" alt=""><br><sub>改造报告：改造后的图上每件商品都有价格标签</sub></td>
+<td width="50%"><img src="screenshots/try.jpg" alt=""><br><sub>放进我家看看：点沙发看价格和链接</sub></td>
+</tr>
+<tr>
+<td><img src="screenshots/step.jpg" alt=""><br><sub>每一步都带用到的商品、可以找的师傅和给安装师傅的尺寸图</sub></td>
+<td align="center"><img src="screenshots/mobile.jpg" alt="" width="70%"><br><sub>手机上</sub></td>
+</tr>
+</table>
+
 ## 安装
 
 ```bash

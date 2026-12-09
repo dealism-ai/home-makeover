@@ -4,6 +4,19 @@
 
 一個像室內設計顧問一樣工作的 Claude Code 外掛。傳一張房間、角落、家具或靈感圖的照片，它會告訴你適不適合、具體怎麼做：以你自己房間為基礎的效果圖、真實購買連結、平面圖和立面圖、做法、花費和工期。
 
+## 效果預覽
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/hero.jpg" alt=""><br><sub>改造報告：改造後的圖上每件商品都有價格標籤</sub></td>
+<td width="50%"><img src="screenshots/try.jpg" alt=""><br><sub>放進我家看看：點沙發看價格和連結</sub></td>
+</tr>
+<tr>
+<td><img src="screenshots/step.jpg" alt=""><br><sub>每一步都帶用到的商品、可以找的師傅和給安裝師傅的尺寸圖</sub></td>
+<td align="center"><img src="screenshots/mobile.jpg" alt="" width="70%"><br><sub>手機上</sub></td>
+</tr>
+</table>
+
 ## 安裝
 
 ```bash

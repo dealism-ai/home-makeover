@@ -4,6 +4,19 @@
 
 インテリアコーディネーターのように相談に乗る Claude Code プラグインです。部屋や部屋の一角、家具、参考にしたい写真を送ると、合うかどうかと具体的な進め方を答えます。あなたの部屋の写真をもとにしたイメージ図、実際に買える商品のリンク、平面図と立面図、作業手順、費用と期間まで出します。
 
+## プレビュー
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/hero.jpg" alt=""><br><sub>レポート：アフターの画像の商品ごとに価格タグ</sub></td>
+<td width="50%"><img src="screenshots/try.jpg" alt=""><br><sub>うちに置いてみる：ソファをタップで価格とリンク</sub></td>
+</tr>
+<tr>
+<td><img src="screenshots/step.jpg" alt=""><br><sub>各手順に使う商品、頼める業者、業者向けの寸法図</sub></td>
+<td align="center"><img src="screenshots/mobile.jpg" alt="" width="70%"><br><sub>スマホ表示</sub></td>
+</tr>
+</table>
+
 ## インストール
 
 ```bash

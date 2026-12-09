@@ -4,6 +4,19 @@
 
 인테리어 디자이너처럼 상담해 주는 Claude Code 플러그인입니다. 방, 집의 한 코너, 가구, 참고하고 싶은 사진을 보내면 잘 어울리는지, 구체적으로 어떻게 하면 되는지 알려 줍니다. 내 방 사진을 바탕으로 한 예상 이미지, 실제 구매 링크, 평면도와 입면도, 작업 순서, 비용과 기간까지 제공합니다.
 
+## 미리 보기
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/hero.jpg" alt=""><br><sub>리포트: 바꾼 후 이미지의 상품마다 가격 태그</sub></td>
+<td width="50%"><img src="screenshots/try.jpg" alt=""><br><sub>우리 집에 놓아 보기: 소파를 누르면 가격과 링크</sub></td>
+</tr>
+<tr>
+<td><img src="screenshots/step.jpg" alt=""><br><sub>단계마다 쓰는 상품, 맡길 곳, 기사님용 치수 도면</sub></td>
+<td align="center"><img src="screenshots/mobile.jpg" alt="" width="70%"><br><sub>휴대폰 화면</sub></td>
+</tr>
+</table>
+
 ## 설치
 
 ```bash
