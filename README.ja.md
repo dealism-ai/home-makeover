@@ -61,5 +61,6 @@ Claude は画像を生成できません。イメージ図はあなたが用意�
 
 ## そのほかの使い方
 
+- **ChatGPT**：[`dist/home-makeover.zip`](dist/home-makeover.zip) をダウンロードし、Skills → 追加 → コンピューターからアップロード（利用できるかはプランとワークスペースの設定によります）。イメージ図は ChatGPT 自身が作ります。
 - **claude.ai**：[`dist/home-makeover.skill`](dist/home-makeover.skill) をダウンロードし、設定 → Skills からアップロードします。
 - **Codex やほかのエージェント**：`plugins/home-makeover/skills/home-makeover/` フォルダをそのエージェントの skills ディレクトリに入れます。

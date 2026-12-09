@@ -61,5 +61,6 @@ Claude 本身不能生成图片。效果图用你自己的出图服务，费用�
 
 ## 其他用法
 
+- **ChatGPT**：下载 [`dist/home-makeover.zip`](dist/home-makeover.zip)，在 Skills → 添加 → 从电脑上传（能否上传取决于你的套餐和工作区设置）。ChatGPT 自己就能出效果图。
 - **claude.ai**：下载 [`dist/home-makeover.skill`](dist/home-makeover.skill)，在设置 → Skills 里上传。
 - **Codex 或其他 agent**：把 `plugins/home-makeover/skills/home-makeover/` 文件夹放进它的 skills 目录。

@@ -61,5 +61,6 @@ Claude는 직접 이미지를 만들 수 없습니다. 예상 이미지는 사�
 
 ## 다른 사용 방법
 
+- **ChatGPT**: [`dist/home-makeover.zip`](dist/home-makeover.zip)을 내려받아 Skills → 추가 → 컴퓨터에서 업로드합니다(사용 가능 여부는 요금제와 워크스페이스 설정에 따라 다릅니다). 예상 이미지는 ChatGPT가 직접 만듭니다.
 - **claude.ai**: [`dist/home-makeover.skill`](dist/home-makeover.skill)을 내려받아 설정 → Skills에서 업로드합니다.
 - **Codex 등 다른 에이전트**: `plugins/home-makeover/skills/home-makeover/` 폴더를 해당 에이전트의 skills 디렉터리에 넣습니다.
