@@ -29,7 +29,7 @@ To update: `claude plugin update home-makeover@home-makeover`
 
 ## Image key
 
-Claude can't generate images itself. Renders use your own image service and are billed to your own account. Pick one:
+If your agent can already edit images (ChatGPT, Gemini, or Codex with an image tool), it uses that and you don't need a key. Claude can't generate images itself, so with Claude, renders use your own image service, billed to your own account. Pick one:
 
 | Service | Environment variable |
 |---|---|

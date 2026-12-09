@@ -29,7 +29,7 @@ claude plugin install home-makeover@home-makeover
 
 ## 出圖金鑰
 
-Claude 本身不能產生圖片。效果圖使用你自己的出圖服務，費用由你自己的帳戶支付。以下任選一個：
+如果你用的環境本身就能改圖（ChatGPT、Gemini，或帶圖像工具的 Codex），會直接用它出圖，不需要金鑰。Claude 本身不能產生圖片，所以在 Claude 裡使用時，效果圖要用你自己的出圖服務，費用由你自己的帳戶支付。以下任選一個：
 
 | 服務 | 環境變數 |
 |---|---|

@@ -29,7 +29,7 @@ claude plugin install home-makeover@home-makeover
 
 ## 出图 key
 
-Claude 本身不能生成图片。效果图用你自己的出图服务，费用走你自己的账户。以下任选一个：
+如果你用的环境自带改图能力（ChatGPT、Gemini，或者带图像工具的 Codex），会直接用它出图，不需要 key。Claude 本身不能生成图片，所以在 Claude 里用时，效果图要用你自己的出图服务，费用走你自己的账户。以下任选一个：
 
 | 服务 | 环境变量 |
 |---|---|
