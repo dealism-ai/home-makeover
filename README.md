@@ -4,10 +4,6 @@
 
 A Claude Code plugin that works like an interior design consultant. Send a photo of a room, a corner, a piece of furniture or an inspiration picture, and it tells you whether the idea works and how to do it. You get a render of your own room, real shopping links, floor plans and elevations, steps, cost and time.
 
-## Examples
-
-See what users get: [sample reports](https://dealism-ai.github.io/dealism-ai-decormake-plugin/) in Traditional Chinese, Japanese, Korean and English, plus a "see it in my room" comparison of two sofas. Source files are in [`docs/`](docs/).
-
 ## Install
 
 ```bash
