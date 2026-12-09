@@ -12,8 +12,7 @@
 <td width="50%"><img src="screenshots/zh-CN/card.jpg" alt=""><br><sub>点沙发：价格、尺寸和商品链接</sub></td>
 </tr>
 <tr>
-<td><img src="screenshots/zh-CN/step.jpg" alt=""><br><sub>每一步带用到的商品、可以找的师傅和给安装师傅的尺寸图</sub></td>
-<td align="center"><img src="screenshots/zh-CN/mobile.jpg" alt="" width="70%"><br><sub>手机上</sub></td>
+<td colspan="2"><img src="screenshots/zh-CN/step.jpg" alt=""><br><sub>每一步带用到的商品、可以找的师傅和给安装师傅的尺寸图</sub></td>
 </tr>
 </table>
 

@@ -12,8 +12,7 @@
 <td width="50%"><img src="screenshots/ja/card.jpg" alt=""><br><sub>タグをタップ：価格・サイズ・商品リンク</sub></td>
 </tr>
 <tr>
-<td><img src="screenshots/ja/step.jpg" alt=""><br><sub>各手順に使う商品、頼める業者、業者向けの寸法図</sub></td>
-<td align="center"><img src="screenshots/ja/mobile.jpg" alt="" width="70%"><br><sub>スマホ表示</sub></td>
+<td colspan="2"><img src="screenshots/ja/step.jpg" alt=""><br><sub>各手順に使う商品、頼める業者、業者向けの寸法図</sub></td>
 </tr>
 </table>
 

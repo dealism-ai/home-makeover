@@ -12,8 +12,7 @@ A Claude Code plugin that works like an interior design consultant. Send a photo
 <td width="50%"><img src="screenshots/en/card.jpg" alt=""><br><sub>Tap a tag: price, size and a link to the product</sub></td>
 </tr>
 <tr>
-<td><img src="screenshots/en/step.jpg" alt=""><br><sub>Each step lists the products it uses, who to hire and a measured diagram for the installer</sub></td>
-<td align="center"><img src="screenshots/en/mobile.jpg" alt="" width="70%"><br><sub>On a phone</sub></td>
+<td colspan="2"><img src="screenshots/en/step.jpg" alt=""><br><sub>Each step lists the products it uses, who to hire and a measured diagram for the installer</sub></td>
 </tr>
 </table>
 

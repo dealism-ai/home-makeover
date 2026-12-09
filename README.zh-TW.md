@@ -12,8 +12,7 @@
 <td width="50%"><img src="screenshots/zh-TW/card.jpg" alt=""><br><sub>點標籤：價格、尺寸和商品連結</sub></td>
 </tr>
 <tr>
-<td><img src="screenshots/zh-TW/step.jpg" alt=""><br><sub>每一步都帶用到的商品、可以找的師傅和給安裝師傅的尺寸圖</sub></td>
-<td align="center"><img src="screenshots/zh-TW/mobile.jpg" alt="" width="70%"><br><sub>手機上</sub></td>
+<td colspan="2"><img src="screenshots/zh-TW/step.jpg" alt=""><br><sub>每一步都帶用到的商品、可以找的師傅和給安裝師傅的尺寸圖</sub></td>
 </tr>
 </table>
 
