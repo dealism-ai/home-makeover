@@ -1,4 +1,4 @@
-# DecorMake 홈 인테리어 어드바이저
+# Home Makeover 홈 인테리어 어드바이저
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어**
 
@@ -20,12 +20,12 @@
 
 ```bash
 claude plugin marketplace add dealism-ai/dealism-ai-decormake-plugin
-claude plugin install decormake@decormake
+claude plugin install home-makeover@home-makeover
 ```
 
 Claude Code에서 `/plugin`을 입력하고 마켓플레이스 `dealism-ai/dealism-ai-decormake-plugin`을 추가해 설치할 수도 있습니다.
 
-업데이트: `claude plugin update decormake@decormake`
+업데이트: `claude plugin update home-makeover@home-makeover`
 
 ## 이미지 생성 키
 
@@ -37,9 +37,9 @@ Claude는 직접 이미지를 만들 수 없습니다. 예상 이미지는 사�
 | Google Gemini | `GEMINI_API_KEY` |
 | OpenAI | `OPENAI_API_KEY` |
 | fal | `FAL_KEY` |
-| OpenAI 호환 서비스 | `DECORMAKE_IMAGE_BASE_URL` · `DECORMAKE_IMAGE_KEY` · `DECORMAKE_IMAGE_MODEL` |
+| OpenAI 호환 서비스 | `HOME_MAKEOVER_IMAGE_BASE_URL` · `HOME_MAKEOVER_IMAGE_KEY` · `HOME_MAKEOVER_IMAGE_MODEL` |
 
-`~/.zshrc`에 적거나(`export OPENROUTER_API_KEY=...`) `~/.config/decormake/keys.env`에 한 줄에 하나씩 `이름=값` 형식으로 적으면 됩니다. 키가 없어도 사용할 수 있습니다. 이 경우 이미지를 어떻게 만들지 먼저 물어보거나, 글로 된 계획과 치수도만 제공합니다.
+`~/.zshrc`에 적거나(`export OPENROUTER_API_KEY=...`) `~/.config/home-makeover/keys.env`에 한 줄에 하나씩 `이름=값` 형식으로 적으면 됩니다. 키가 없어도 사용할 수 있습니다. 이 경우 이미지를 어떻게 만들지 먼저 물어보거나, 글로 된 계획과 치수도만 제공합니다.
 
 ## 사용 방법
 
@@ -47,11 +47,11 @@ Claude는 직접 이미지를 만들 수 없습니다. 예상 이미지는 사�
 
 | 명령어 | 용도 |
 |---|---|
-| `/decormake:makeover` | 방이나 코너 꾸미기 |
-| `/decormake:whole-home` | 집 전체 인테리어 |
-| `/decormake:will-it-fit` | 이 가구가 우리 집에 맞는지 |
-| `/decormake:try-in-room` | 상품 링크를 붙이면 우리 집에 놓은 모습을 각각 보여 주고, 전환해서 비교, 누르면 가격 표시 |
-| `/decormake:plan-doc` | 정해진 계획을 그대로 따라 할 수 있는 계획서로 정리 |
+| `/home-makeover:makeover` | 방이나 코너 꾸미기 |
+| `/home-makeover:whole-home` | 집 전체 인테리어 |
+| `/home-makeover:will-it-fit` | 이 가구가 우리 집에 맞는지 |
+| `/home-makeover:try-in-room` | 상품 링크를 붙이면 우리 집에 놓은 모습을 각각 보여 주고, 전환해서 비교, 누르면 가격 표시 |
+| `/home-makeover:plan-doc` | 정해진 계획을 그대로 따라 할 수 있는 계획서로 정리 |
 
 한 번에 다 보여 주지 않고 한 단계씩 진행합니다. 먼저 판단과 예상 이미지 한 장을 보여 주고, 그다음 살 것, 치수, 작업 방법 중 무엇을 볼지 고르면 마지막에 리포트로 정리합니다. 리포트는 세 부분입니다. 바꾼 후의 큰 이미지(상품마다 붙은 태그를 누르면 가격과 링크, 왼쪽 아래 작은 카드로 바꾸기 전 보기, 여러 안은 전환해서 비교), 단계별 방법(단계마다 쓰는 상품, 맡길 수 있는 곳, 치수를 적은 도면 — 그대로 기사님께 보낼 수 있어요), 접어 둔 전체 목록.
 
@@ -61,5 +61,5 @@ Claude는 직접 이미지를 만들 수 없습니다. 예상 이미지는 사�
 
 ## 다른 사용 방법
 
-- **claude.ai**: [`dist/decormake.skill`](dist/decormake.skill)을 내려받아 설정 → Skills에서 업로드합니다.
-- **Codex 등 다른 에이전트**: `plugins/decormake/skills/decormake/` 폴더를 해당 에이전트의 skills 디렉터리에 넣습니다.
+- **claude.ai**: [`dist/home-makeover.skill`](dist/home-makeover.skill)을 내려받아 설정 → Skills에서 업로드합니다.
+- **Codex 등 다른 에이전트**: `plugins/home-makeover/skills/home-makeover/` 폴더를 해당 에이전트의 skills 디렉터리에 넣습니다.

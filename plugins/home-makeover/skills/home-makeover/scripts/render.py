@@ -14,13 +14,13 @@
     openai      环境变量 OPENAI_API_KEY       默认模型 gpt-image-1
     fal         环境变量 FAL_KEY              默认模型 fal-ai/flux-pro/kontext（擅长保留结构改图；只吃一张图，--ref 会被忽略）
     custom      任何兼容 OpenAI 图像编辑接口（/v1/images/edits）的服务，国内很多服务都兼容：
-                DECORMAKE_IMAGE_BASE_URL（例如 https://api.example.com/v1）、DECORMAKE_IMAGE_KEY、DECORMAKE_IMAGE_MODEL
+                HOME_MAKEOVER_IMAGE_BASE_URL（例如 https://api.example.com/v1）、HOME_MAKEOVER_IMAGE_KEY、HOME_MAKEOVER_IMAGE_MODEL
 --model 可以换成同一家的其他图像模型。需要代理时设置 HTTPS_PROXY，urllib 会自动使用。
-以上环境变量也都可以写进 ~/.config/decormake/keys.env（每行 NAME=VALUE），代理同理。
+以上环境变量也都可以写进 ~/.config/home-makeover/keys.env（每行 NAME=VALUE），代理同理。
 
 --ref 可以给多次：要放进画面的具体商品 / 物品图（白底图最好）。第一张 --image 永远是房间照片。
 --dry-run 只打印将要发送的内容（不含图片数据），不调用接口、不花钱。
---check 只检查有没有可用的 key（环境变量，或 ~/.config/decormake/keys.env），不打印 key 本身。
+--check 只检查有没有可用的 key（环境变量，或 ~/.config/home-makeover/keys.env），不打印 key 本身。
 
 退出码：0 成功；2 没有可用的 key；1 其他错误（错误信息打印在 stderr）。
 """
@@ -53,12 +53,15 @@ KEYS = {
     "gemini": ["GEMINI_API_KEY", "GOOGLE_API_KEY"],
     "openai": ["OPENAI_API_KEY"],
     "fal": ["FAL_KEY"],
-    "custom": ["DECORMAKE_IMAGE_KEY"],
+    "custom": ["HOME_MAKEOVER_IMAGE_KEY", "DECORMAKE_IMAGE_KEY"],
 }
 
 
 def setting(name):
-    return os.environ.get(name) or file_keys().get(name)
+    """读设置：先环境变量，再 keys.env。旧名字 DECORMAKE_* 也认（改名前写的配置继续能用）。"""
+    old = name.replace("HOME_MAKEOVER_", "DECORMAKE_")
+    fk = file_keys()
+    return os.environ.get(name) or fk.get(name) or os.environ.get(old) or fk.get(old)
 
 
 def die(msg, code=1):
@@ -66,21 +69,23 @@ def die(msg, code=1):
     sys.exit(code)
 
 
-KEY_FILE = os.path.expanduser("~/.config/decormake/keys.env")
+KEY_FILE = os.path.expanduser("~/.config/home-makeover/keys.env")
+OLD_KEY_FILE = os.path.expanduser("~/.config/decormake/keys.env")  # 改名前的位置，继续兼容
 
 
 def file_keys():
-    """环境变量里没有时，再读 ~/.config/decormake/keys.env（每行 NAME=VALUE），
+    """环境变量里没有时，再读 ~/.config/home-makeover/keys.env（每行 NAME=VALUE；旧位置 ~/.config/decormake/ 也读），
     这样即使某个会话的 shell 没加载 ~/.zshrc 也能找到 key。"""
     found = {}
-    try:
-        for line in open(KEY_FILE, encoding="utf-8"):
-            line = line.strip()
-            if line and not line.startswith("#") and "=" in line:
-                k, v = line.split("=", 1)
-                found[k.strip().removeprefix("export ").strip()] = v.strip().strip('"').strip("'")
-    except OSError:
-        pass
+    for path in (OLD_KEY_FILE, KEY_FILE):  # 新文件后读，同名时以新文件为准
+        try:
+            for line in open(path, encoding="utf-8"):
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    found[k.strip().removeprefix("export ").strip()] = v.strip().strip('"').strip("'")
+        except OSError:
+            pass
     return found
 
 
@@ -187,7 +192,7 @@ def data_url(img):
 
 def render_openrouter(key, model, prompt, images, ar):
     base = "https://openrouter.ai/api/v1"
-    headers = {"Authorization": f"Bearer {key}", "X-Title": "decormake-skill"}
+    headers = {"Authorization": f"Bearer {key}", "X-Title": "home-makeover-skill"}
     content = [{"type": "image_url", "image_url": {"url": data_url(i)}} for i in images]
     content.append({"type": "text", "text": prompt})
     body = json.dumps({"model": model, "modalities": ["image", "text"],
@@ -296,7 +301,7 @@ def main():
         return
 
     provider = pick_provider(a.provider)
-    model = a.model or DEFAULT_MODELS[provider] or setting("DECORMAKE_IMAGE_MODEL")
+    model = a.model or DEFAULT_MODELS[provider] or setting("HOME_MAKEOVER_IMAGE_MODEL")
     print(f"出图中：{provider} / {model}，比例 {ar}，参考图 {len(a.ref)} 张……", file=sys.stderr)
     if provider == "openrouter":
         result = render_openrouter(find_key(provider), model, prompt, images, ar)
@@ -307,9 +312,9 @@ def main():
             print("提示：fal 的 Kontext 只接受一张图，--ref 已忽略；要放具体商品请换 openrouter / gemini / openai。", file=sys.stderr)
         result = render_fal(find_key(provider), model, prompt, room, ar)
     elif provider == "custom":
-        base = setting("DECORMAKE_IMAGE_BASE_URL")
+        base = setting("HOME_MAKEOVER_IMAGE_BASE_URL")
         if not base or not model:
-            die("custom 需要 DECORMAKE_IMAGE_BASE_URL 和 DECORMAKE_IMAGE_MODEL（或 --model）。", 2)
+            die("custom 需要 HOME_MAKEOVER_IMAGE_BASE_URL 和 HOME_MAKEOVER_IMAGE_MODEL（或 --model）。", 2)
         result = render_openai(find_key(provider), model, prompt, images, room[2], base=base, minimal=True)
     else:
         result = render_openai(find_key(provider), model, prompt, images, room[2])

@@ -1,4 +1,4 @@
-# DecorMake · Home Makeover Advisor
+# Home Makeover
 
 **English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -20,12 +20,12 @@ A Claude Code plugin that works like an interior design consultant. Send a photo
 
 ```bash
 claude plugin marketplace add dealism-ai/dealism-ai-decormake-plugin
-claude plugin install decormake@decormake
+claude plugin install home-makeover@home-makeover
 ```
 
 Or run `/plugin` inside Claude Code and add the marketplace `dealism-ai/dealism-ai-decormake-plugin`.
 
-To update: `claude plugin update decormake@decormake`
+To update: `claude plugin update home-makeover@home-makeover`
 
 ## Image key
 
@@ -37,9 +37,9 @@ Claude can't generate images itself. Renders use your own image service and are 
 | Google Gemini | `GEMINI_API_KEY` |
 | OpenAI | `OPENAI_API_KEY` |
 | fal | `FAL_KEY` |
-| Any OpenAI-compatible service | `DECORMAKE_IMAGE_BASE_URL` · `DECORMAKE_IMAGE_KEY` · `DECORMAKE_IMAGE_MODEL` |
+| Any OpenAI-compatible service | `HOME_MAKEOVER_IMAGE_BASE_URL` · `HOME_MAKEOVER_IMAGE_KEY` · `HOME_MAKEOVER_IMAGE_MODEL` |
 
-Put it in `~/.zshrc` (`export OPENROUTER_API_KEY=...`) or in `~/.config/decormake/keys.env` (one `NAME=VALUE` per line). Without a key the plugin still works: it asks how you'd like to make images, or gives you the plan and drawings without a render.
+Put it in `~/.zshrc` (`export OPENROUTER_API_KEY=...`) or in `~/.config/home-makeover/keys.env` (one `NAME=VALUE` per line). Without a key the plugin still works: it asks how you'd like to make images, or gives you the plan and drawings without a render.
 
 ## Usage
 
@@ -47,11 +47,11 @@ Just send a photo and say what you want, or use a command:
 
 | Command | Purpose |
 |---|---|
-| `/decormake:makeover` | Make over a room or a corner |
-| `/decormake:whole-home` | Whole-home makeover |
-| `/decormake:will-it-fit` | Will this piece of furniture fit my place |
-| `/decormake:try-in-room` | Paste product links and see each one in your own room, switch to compare, tap to see the price |
-| `/decormake:plan-doc` | Turn the agreed plan into a document you can work from |
+| `/home-makeover:makeover` | Make over a room or a corner |
+| `/home-makeover:whole-home` | Whole-home makeover |
+| `/home-makeover:will-it-fit` | Will this piece of furniture fit my place |
+| `/home-makeover:try-in-room` | Paste product links and see each one in your own room, switch to compare, tap to see the price |
+| `/home-makeover:plan-doc` | Turn the agreed plan into a document you can work from |
 
 It works one step at a time. First you get a verdict and one render. Then you choose whether to see what to buy, sizes or how to do it. Finally it puts everything into a report with three parts: a large after picture with a floating tag on every product (tap for price and link), a small "before" card to flip back to your photo, and buttons to switch between options, the steps (each with the products it uses, who to hire and a measured diagram you can send to the installer), and the full shopping list, folded away.
 
@@ -61,5 +61,5 @@ Replies, drawings and documents use your language and local units: Simplified an
 
 ## Other ways to use it
 
-- **claude.ai**: download [`dist/decormake.skill`](dist/decormake.skill) and upload it under Settings → Skills.
-- **Codex or other agents**: copy the `plugins/decormake/skills/decormake/` folder into the agent's skills directory.
+- **claude.ai**: download [`dist/home-makeover.skill`](dist/home-makeover.skill) and upload it under Settings → Skills.
+- **Codex or other agents**: copy the `plugins/home-makeover/skills/home-makeover/` folder into the agent's skills directory.

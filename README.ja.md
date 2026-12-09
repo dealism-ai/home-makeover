@@ -1,4 +1,4 @@
-# DecorMake 住まいの模様替えアドバイザー
+# Home Makeover 住まいの模様替えアドバイザー
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md)
 
@@ -20,12 +20,12 @@
 
 ```bash
 claude plugin marketplace add dealism-ai/dealism-ai-decormake-plugin
-claude plugin install decormake@decormake
+claude plugin install home-makeover@home-makeover
 ```
 
 Claude Code で `/plugin` と入力し、マーケットプレイス `dealism-ai/dealism-ai-decormake-plugin` を追加してインストールすることもできます。
 
-更新：`claude plugin update decormake@decormake`
+更新：`claude plugin update home-makeover@home-makeover`
 
 ## 画像生成のキー
 
@@ -37,9 +37,9 @@ Claude は画像を生成できません。イメージ図はあなたが用意�
 | Google Gemini | `GEMINI_API_KEY` |
 | OpenAI | `OPENAI_API_KEY` |
 | fal | `FAL_KEY` |
-| OpenAI 互換のサービス | `DECORMAKE_IMAGE_BASE_URL` · `DECORMAKE_IMAGE_KEY` · `DECORMAKE_IMAGE_MODEL` |
+| OpenAI 互換のサービス | `HOME_MAKEOVER_IMAGE_BASE_URL` · `HOME_MAKEOVER_IMAGE_KEY` · `HOME_MAKEOVER_IMAGE_MODEL` |
 
-`~/.zshrc` に書く（`export OPENROUTER_API_KEY=...`）か、`~/.config/decormake/keys.env` に1行ずつ `名前=値` の形で書きます。キーがなくても使えます。その場合は画像の作り方を最初に確認するか、文章のプランと寸法図だけを出します。
+`~/.zshrc` に書く（`export OPENROUTER_API_KEY=...`）か、`~/.config/home-makeover/keys.env` に1行ずつ `名前=値` の形で書きます。キーがなくても使えます。その場合は画像の作り方を最初に確認するか、文章のプランと寸法図だけを出します。
 
 ## 使い方
 
@@ -47,11 +47,11 @@ Claude は画像を生成できません。イメージ図はあなたが用意�
 
 | コマンド | 用途 |
 |---|---|
-| `/decormake:makeover` | 部屋や一角の模様替え |
-| `/decormake:whole-home` | 家全体の模様替え |
-| `/decormake:will-it-fit` | この家具がうちに合うか |
-| `/decormake:try-in-room` | 商品リンクを貼ると、それぞれを自分の部屋に置いたイメージを作り、切り替えて比べられます。タップで価格を表示 |
-| `/decormake:plan-doc` | 決まったプランを、その通りに進められるプラン書にまとめる |
+| `/home-makeover:makeover` | 部屋や一角の模様替え |
+| `/home-makeover:whole-home` | 家全体の模様替え |
+| `/home-makeover:will-it-fit` | この家具がうちに合うか |
+| `/home-makeover:try-in-room` | 商品リンクを貼ると、それぞれを自分の部屋に置いたイメージを作り、切り替えて比べられます。タップで価格を表示 |
+| `/home-makeover:plan-doc` | 決まったプランを、その通りに進められるプラン書にまとめる |
 
 一度に全部ではなく、一歩ずつ進めます。まず判断とイメージ図を1枚出し、そのあと買うもの・サイズ・やり方のどれを見るかを選んでもらい、最後にレポートにまとめます。中身は3つだけです。アフターの大きな画像（商品ごとのタグをタップで価格とリンク、左下の小さなカードでビフォーに切り替え、複数プランも切り替えて比較）、手順（各手順で使う商品、頼める業者、寸法入りの図。そのまま業者に送れます）、そして折りたたんだ買い物リスト。
 
@@ -61,5 +61,5 @@ Claude は画像を生成できません。イメージ図はあなたが用意�
 
 ## そのほかの使い方
 
-- **claude.ai**：[`dist/decormake.skill`](dist/decormake.skill) をダウンロードし、設定 → Skills からアップロードします。
-- **Codex やほかのエージェント**：`plugins/decormake/skills/decormake/` フォルダをそのエージェントの skills ディレクトリに入れます。
+- **claude.ai**：[`dist/home-makeover.skill`](dist/home-makeover.skill) をダウンロードし、設定 → Skills からアップロードします。
+- **Codex やほかのエージェント**：`plugins/home-makeover/skills/home-makeover/` フォルダをそのエージェントの skills ディレクトリに入れます。

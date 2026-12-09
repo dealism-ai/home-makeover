@@ -1,4 +1,4 @@
-# DecorMake 家居改造顾问
+# Home Makeover 家居改造顾问
 
 [English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -20,12 +20,12 @@
 
 ```bash
 claude plugin marketplace add dealism-ai/dealism-ai-decormake-plugin
-claude plugin install decormake@decormake
+claude plugin install home-makeover@home-makeover
 ```
 
 也可以在 Claude Code 里输入 `/plugin`，添加 marketplace `dealism-ai/dealism-ai-decormake-plugin` 后安装。
 
-更新：`claude plugin update decormake@decormake`
+更新：`claude plugin update home-makeover@home-makeover`
 
 ## 出图 key
 
@@ -37,9 +37,9 @@ Claude 本身不能生成图片。效果图用你自己的出图服务，费用�
 | Google Gemini | `GEMINI_API_KEY` |
 | OpenAI | `OPENAI_API_KEY` |
 | fal | `FAL_KEY` |
-| 任何兼容 OpenAI 接口的服务 | `DECORMAKE_IMAGE_BASE_URL` · `DECORMAKE_IMAGE_KEY` · `DECORMAKE_IMAGE_MODEL` |
+| 任何兼容 OpenAI 接口的服务 | `HOME_MAKEOVER_IMAGE_BASE_URL` · `HOME_MAKEOVER_IMAGE_KEY` · `HOME_MAKEOVER_IMAGE_MODEL` |
 
-写进 `~/.zshrc`（`export OPENROUTER_API_KEY=...`），或者写进 `~/.config/decormake/keys.env`（每行 `名字=值`）。没有 key 也能用：插件会先问你想用什么方式出图，也可以只给文字方案和尺寸图。
+写进 `~/.zshrc`（`export OPENROUTER_API_KEY=...`），或者写进 `~/.config/home-makeover/keys.env`（每行 `名字=值`）。没有 key 也能用：插件会先问你想用什么方式出图，也可以只给文字方案和尺寸图。
 
 ## 怎么用
 
@@ -47,11 +47,11 @@ Claude 本身不能生成图片。效果图用你自己的出图服务，费用�
 
 | 命令 | 用途 |
 |---|---|
-| `/decormake:makeover` | 改造一个房间或角落 |
-| `/decormake:whole-home` | 整屋改造 |
-| `/decormake:will-it-fit` | 这件家具放我家合不合适 |
-| `/decormake:try-in-room` | 贴商品链接，看每件放进你家的样子，切换对比，点商品看价格 |
-| `/decormake:plan-doc` | 把定下的方案整理成能照着做的方案书 |
+| `/home-makeover:makeover` | 改造一个房间或角落 |
+| `/home-makeover:whole-home` | 整屋改造 |
+| `/home-makeover:will-it-fit` | 这件家具放我家合不合适 |
+| `/home-makeover:try-in-room` | 贴商品链接，看每件放进你家的样子，切换对比，点商品看价格 |
+| `/home-makeover:plan-doc` | 把定下的方案整理成能照着做的方案书 |
 
 它会一步一步来：先给判断和一张效果图，你再决定要不要看买什么、尺寸、怎么做，最后汇总成一份报告，只有三块：改造后的大图上每件商品都浮着标签，点开看价格和链接，左下角小卡片切回原图，几个方案可以切换对比；一步一步怎么做，每一步带用到的商品、可以找的师傅和标好尺寸的示意图（可以直接发给上门安装的人）；折叠起来的全部清单。
 
@@ -61,5 +61,5 @@ Claude 本身不能生成图片。效果图用你自己的出图服务，费用�
 
 ## 其他用法
 
-- **claude.ai**：下载 [`dist/decormake.skill`](dist/decormake.skill)，在设置 → Skills 里上传。
-- **Codex 或其他 agent**：把 `plugins/decormake/skills/decormake/` 文件夹放进它的 skills 目录。
+- **claude.ai**：下载 [`dist/home-makeover.skill`](dist/home-makeover.skill)，在设置 → Skills 里上传。
+- **Codex 或其他 agent**：把 `plugins/home-makeover/skills/home-makeover/` 文件夹放进它的 skills 目录。

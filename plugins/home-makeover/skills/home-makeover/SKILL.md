@@ -1,9 +1,9 @@
 ---
-name: decormake
+name: home-makeover
 description: 家居改造顾问——整屋改造、房间改造、空房间设计、随手角落改造、租房改造，以及家具合不合适、照着灵感图复刻。像专业的室内设计顾问一样一步步引导：先给判断和基于用户自己房间照片的效果图，再按用户需要深入到买什么（带真实链接）、尺寸布局、怎么做、花多少钱、要多久，最后汇总成一份改造报告。凡是用户发来一个或多个房间的照片、家具商品链接或截图、小红书/Pinterest/TikTok 上的装修灵感图，或者问"整个家想重新弄一下""新房怎么装""我家客厅怎么改""这个空房间怎么布置""这个角落能弄成什么""租房怎么改不打孔""这个放我家合适吗""发个链接看看放我家什么样""这几款哪个好看""想要这种风格怎么做""帮我出个效果图""要多久多少钱"，都应使用这个 skill，即使用户没有提到"装修"或"设计"。任何语言都适用（回答、尺寸图和方案书都用用户的语言和当地单位）：whole home makeover, room makeover, redesign my room, furnish an empty room, renter-friendly decor, corner makeover, will this sofa fit, see this product in my room, recreate this look, show me a render; 部屋の模様替え, 원룸 인테리어, reforma de salón, rénovation appartement, Wohnung einrichten.
 ---
 
-# DecorMake 家居顾问
+# Home Makeover 家居改造顾问
 
 ## 这个 skill 在解决什么
 
@@ -163,7 +163,7 @@ description: 家居改造顾问——整屋改造、房间改造、空房间设�
 很多模型本身不能出图（比如 Claude），所以出图方式要先确定好。**第一次需要出图时**按这个顺序判断，确定后记进房屋档案的"出图方式"，之后不再问：
 
 1. **用户已经定过**：房屋档案里写了出图方式，就照着用。
-2. **用户自己的出图 key**：跑 `python3 scripts/render.py --check`，有可用的 key（环境变量或 `~/.config/decormake/keys.env`）就用 `render.py` 出图。支持 OpenRouter、Gemini、OpenAI、fal，以及任何兼容 OpenAI 图像接口的服务（国内很多服务都兼容），见脚本开头。
+2. **用户自己的出图 key**：跑 `python3 scripts/render.py --check`，有可用的 key（环境变量或 `~/.config/home-makeover/keys.env`）就用 `render.py` 出图。支持 OpenRouter、Gemini、OpenAI、fal，以及任何兼容 OpenAI 图像接口的服务（国内很多服务都兼容），见脚本开头。
 3. **你自己就能改图**：你作为模型原生就能以用户照片为底图改图时（比如运行在 ChatGPT、Gemini 里），直接用。
 4. **都没有：问用户一次**。在这一轮里先照常给判断和方向，用一两句话描述改完的样子，然后把唯一的问题换成：
 
@@ -174,7 +174,7 @@ description: 家居改造顾问——整屋改造、房间改造、空房间设�
 3. 先不看图，直接看清单 / 尺寸 / 做法
 ```
 
-用户选了 key，就告诉他怎么设（写进 `~/.zshrc`，或写进 `~/.config/decormake/keys.env`，每行 `NAME=VALUE`；不要把 key 贴在对话里），设好后跑 `--check` 确认再出图。
+用户选了 key，就告诉他怎么设（写进 `~/.zshrc`，或写进 `~/.config/home-makeover/keys.env`，每行 `NAME=VALUE`；不要把 key 贴在对话里），设好后跑 `--check` 确认再出图。
 
 **其他服务的插件或 MCP 工具，只在用户点名后才用**，不要自己找一个带 image / generate 字样的工具就用：它们可能扣用户在那个服务上的额度、把家庭照片传给不相关的第三方。用户点名了，也要先确认这个工具**能以用户照片为底图改图**（只能凭文字生成新图的工具，画不出"他家"，没用），不能就直接告诉用户，并建议改用 key。
 

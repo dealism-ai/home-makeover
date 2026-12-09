@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "home-makeover",
+  "version": "1.7.0",
+  "description": "家居改造顾问：判断空间、家具、灵感图合不合适、怎么做；整屋 / 房间 / 空房间 / 角落 / 租房改造方案，基于用户照片的效果图（用户自己的出图 key），平面和立面尺寸图，改造方案书，带真实链接的清单、花费和工期。",
+  "author": {
+    "name": "dealism-ai"
+  },
+  "keywords": [
+    "home makeover",
+    "room makeover",
+    "interior design",
+    "home decor",
+    "renovation",
+    "furniture",
+    "room render",
+    "interior design prompt",
+    "renter friendly",
+    "装修",
+    "软装",
+    "家居改造",
+    "租房改造",
+    "部屋の模様替え",
+    "インテリア",
+    "인테리어",
+    "원룸 인테리어",
+    "居家改造"
+  ]
+}
