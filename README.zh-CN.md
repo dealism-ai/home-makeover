@@ -27,6 +27,24 @@ claude plugin install home-makeover@home-makeover
 
 更新：`claude plugin update home-makeover@home-makeover`
 
+## Codex 1.8.5 / ChatGPT 技能下载
+
+```bash
+codex plugin marketplace add dealism-ai/home-makeover
+codex plugin add home-makeover@home-makeover-codex
+```
+
+已通过 Git marketplace 安装的用户先刷新，再安装当前版本。此前使用本地测试目录的用户，先重新添加上面的 GitHub marketplace：
+
+```bash
+codex plugin marketplace upgrade home-makeover-codex
+codex plugin add home-makeover@home-makeover-codex
+```
+
+下载 [Codex 插件包](dist/home-makeover-codex.zip) 或 [独立 Skill 包](dist/home-makeover-codex-skill.zip)。详细要求和测试步骤见 [Codex 使用说明](plugins/home-makeover-codex/README.md)。在 Codex 中输入 `$home-makeover`，上传房间照片并说明预算。提问优先使用当前宿主可用的交互工具；不支持时显示完整编号选项，交付报告前保留“生成完整报告”入口。
+
+Codex 版为 **1.8.5**，上架元数据为英文；Claude 原版仍在原目录，保持 **1.8.3**。GitHub 下载不等于 OpenAI 官方目录上架，本版本尚未获得该目录审核通过。
+
 ## 出图 key
 
 如果你用的环境自带改图能力（ChatGPT、Gemini，或者带图像工具的 Codex），会直接用它出图，不需要 key。Claude 本身不能生成图片，所以在 Claude 里用时，效果图要用你自己的出图服务，费用走你自己的账户。以下任选一个：
@@ -61,7 +79,7 @@ claude plugin install home-makeover@home-makeover
 
 ## 其他用法
 
-- **ChatGPT**：下载 [`dist/home-makeover.zip`](dist/home-makeover.zip)，在 Skills → 添加 → 从电脑上传（能否上传取决于你的套餐和工作区设置）。ChatGPT 自己就能出效果图。
+- **ChatGPT**：下载 [`dist/home-makeover-codex-skill.zip`](dist/home-makeover-codex-skill.zip)，在 Skills → 添加 → 从电脑上传（能否上传取决于你的套餐和工作区设置）。效果图使用当前会话实际可用的图像工具。
 - **claude.ai**：下载 [`dist/home-makeover.skill`](dist/home-makeover.skill)，在设置 → Skills 里上传。
 - **Codex**：运行 `codex plugin marketplace add dealism-ai/home-makeover`, `codex plugin add home-makeover@home-makeover-codex`。
 - **其他 agent**：把 `plugins/home-makeover/skills/home-makeover/` 文件夹放进它的 skills 目录。

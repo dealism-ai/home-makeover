@@ -1,0 +1,139 @@
+<!doctype html>
+<!--
+  改造报告模板（单个房间、整屋都用这一份；任何语言都用这一份）。
+  报告只有三块，用户最关心的放最前面，不要再加重复的商品卡片墙或长表格：
+    ① 改造前后：改造后的大图，商品上浮着标签（价格 + 短名字），左下角"改造前"小卡片切到原图；点标签或商品弹出价格和链接；
+       有多个方案 / 同一位置几款商品时，图上方是切换标签（数据里的 looks）。
+    ② 怎么做：一步一步，每一步写清做法、用时、自己做还是找师傅；这一步用到的商品（点了跳到图上那件）、
+       可以找的服务商、这一步的尺寸 / 位置示意图（elevation.py / floorplan.py --focus 生成），
+       "复制给师傅"按钮把这一步的说明复制出来，直接发给上门安装的人。
+    ③ 全部清单：折叠起来，要比价、下单时再展开。
+  - 复制到用户的工作目录，文件名用用户的语言：中文「改造方案.html」，英文 makeover-plan.html，日文「模様替えプラン.html」……
+  - 页面上看得见的文字都翻译成用户的语言，html 标签的 lang 属性改成对应的语言代码。下面的中文只是示例。
+  - 效果图、原图、示意图和 assets/hotspots.js 放在同一个文件夹，用相对路径。
+  - 商品、方案、步骤都写在 dm-data 里（JSON，字段说明见 hotspots.js 开头），页面由 hotspots.js 生成，不要手写商品表格。
+    所有 {{…}} 都要替换；不需要的区块整块删掉。整屋：每个房间复制一份 <section class="room">，每间一段 dm-data，data-room 各不相同。
+  - 写完用浏览器打开检查：图都显示、点商品弹出的卡片对得上、步骤里的商品和示意图对得上、合计等于各行相加。
+-->
+<html lang="{{语言代码，例如 zh-CN / en}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{项目名}} · 改造方案</title>
+<style>
+  :root { --ink:#2b2622; --muted:#7a716a; --line:#e6dfd6; --paper:#efedea; --accent:#b0683a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.65 -apple-system, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK SC", "Noto Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; line-height: 1.3; }
+  h2 { font-size: 21px; margin: 40px 0 12px; }
+  h2 .no { display:inline-block; width:28px; height:28px; border-radius:50%; background:var(--ink); color:#fff; font-size:15px; text-align:center; line-height:28px; margin-right:8px; vertical-align:2px; }
+  h3.roomname { font-size: 24px; margin: 56px 0 4px; padding-top: 16px; border-top: 2px solid var(--ink); }
+  .sub { color: var(--muted); }
+  .summary { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap:12px; margin:20px 0 8px; }
+  .summary div { background:#fff; border:0; border-radius:22px; padding:16px 18px; }
+  .summary b { display:block; font-size:20px; }
+  .note { font-size:13px; color:var(--muted); }
+  details.list { margin: 36px 0 0; background:#fff; border:0; border-radius:22px; padding: 6px 20px; }
+  details.list > summary { cursor:pointer; font-weight:650; padding:10px 0; }
+  details.list[open] > summary { border-bottom:1px solid var(--line); margin-bottom:10px; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+  .sw { width:92px; font-size:12px; }
+  .sw i { display:block; height:40px; border-radius:6px; border:1px solid var(--line); margin-bottom:4px; }
+  table.plain { width:100%; border-collapse: collapse; background:#fff; font-size:14px; }
+  table.plain th, table.plain td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  table.plain th { background:#f3eee8; }
+  img.plan { width:100%; margin:8px 0; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  @media print { body { background:#fff; } h3.roomname { break-before: page; } .dm-step { break-inside: avoid; } details.list { display:block; } }
+  html[lang^="ja"] body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; }
+  html[lang^="ko"] body { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  html[lang="zh-TW"] body, html[lang="zh-HK"] body { font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>{{项目名，例如：租房卧室改造}}</h1>
+<div class="sub">{{日期}} · {{一句话方案：改成什么样、为什么}}</div>
+
+<div class="summary">
+  <div>总花费<b class="dm-grand-total"></b><span class="note">商品逐项相加{{，另加服务费约 ¥…}}</span></div>
+  <div>总时长<b>{{约 X 天}}</b><span class="note">动手 {{…}} · 等货 {{…}}</span></div>
+  <div>最先做<b style="font-size:15px">{{第一件事，例如：量窗宽，下单窗帘}}</b></div>
+</div>
+<p class="note">效果图为示意，比例为估算，外观以商品页为准。{{尺寸为照片估算（约 ±10–15%），量过再下单、再安装。}}</p>
+
+<!-- 整屋才需要：全屋风格一小段。单个房间删掉 -->
+<p>{{全屋风格：方向名称，一两句为什么适合}}</p>
+<div class="swatches">
+  <div class="sw"><i style="background:{{#hex}}"></i>主色 {{#hex}}</div>
+  <div class="sw"><i style="background:{{#hex}}"></i>辅色 {{#hex}}</div>
+  <div class="sw"><i style="background:{{#hex}}"></i>点缀 {{#hex}}</div>
+</div>
+
+<!-- ========== 每个房间一节（单个房间时删掉房间标题那一行），整屋复制这一整块 ========== -->
+<section class="room">
+<h3 class="roomname">{{房间名}} · <span class="dm-total" data-room="{{bedroom}}"></span></h3>
+
+<h2><span class="no">1</span>改造前后</h2>
+<div class="dm-look" data-room="{{bedroom}}"></div>
+<p class="note">{{会影响购买的、效果图和方案不一致的地方写在这里；没有就删掉这一行}}</p>
+
+<h2><span class="no">2</span>怎么做</h2>
+<div class="dm-steps" data-room="{{bedroom}}"></div>
+
+<details class="list">
+  <summary>全部清单 · <span class="dm-total" data-room="{{bedroom}}"></span></summary>
+  <div class="dm-table" data-room="{{bedroom}}"></div>
+  <p class="note">价格为 {{查询日期}} 查询时价格；"搜索关键词"会打开当地平台的搜索结果，需要自己比价。</p>
+</details>
+
+<details class="list">
+  <summary>尺寸和布局</summary>
+  <!-- 整间的平面图和立面图（布局总览），每一步的局部示意图已经在步骤里了 -->
+  <img class="plan" src="{{平面图.svg}}" alt="">
+  <img class="plan" src="{{立面图.svg}}" alt="">
+  <div class="dm-measure">
+    <p><b>{{动手前要量的尺寸}}</b></p>
+    <ul>
+      <li>{{要量什么、怎么量、量完会改变什么，例如：窗户墙的宽度——沿墙根从左墙量到右墙；超过 3.2 米就换 160 宽的窗帘}}</li>
+    </ul>
+    <p class="note">{{尺寸是照片估算的，量过再下单。没有卷尺可以步测或数地砖}}</p>
+  </div>
+</details>
+
+<script type="application/json" class="dm-data" data-room="{{bedroom}}">
+{
+  "lang": "{{zh}}",
+  "currency": "{{¥}}",
+  "region": "{{CN}}",
+  "before": "{{原图.jpg}}",
+  "render": "{{效果图.jpg}}",
+  "items": [
+    {"id": "{{W1}}", "name": "{{…}}", "box": [0, 0, 10, 10], "size": "{{…}}", "place": "{{…}}", "qty": 1,
+     "price": [0, 0], "store": "{{…}}", "url": "{{已核实的商品页}}", "image": "{{商品图，可选}}", "status": "verified"}
+  ],
+  "looks": [],
+  "steps": [
+    {"title": "{{…}}", "who": "diy", "time": "{{…}}", "how": "{{…}}", "dims": ["{{…}}"], "tools": "{{…}}", "check": "{{…}}",
+     "items": ["{{W1}}"], "pros": [], "diagram": "{{step1.svg}}"}
+  ]
+}
+</script>
+</section>
+<!-- ========== 房间区块结束 ========== -->
+
+<!-- 整屋才需要：跨房间的时间表。单个房间删掉（单间的顺序就是上面的步骤） -->
+<h2>时间表</h2>
+<table class="plain">
+  <tr><th>时间</th><th>做什么</th><th>要提前准备</th></tr>
+  <tr><td>{{第 1 周}}</td><td>{{…}}</td><td>{{下单：…}}</td></tr>
+</table>
+
+<h2>下一步</h2>
+<p>{{一个最该先做的动作}}</p>
+
+</main>
+<script src="hotspots.js"></script>
+</body>
+</html>

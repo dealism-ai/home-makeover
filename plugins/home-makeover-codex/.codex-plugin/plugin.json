@@ -1,0 +1,26 @@
+{
+  "name": "home-makeover",
+  "version": "1.8.5",
+  "description": "Home and room makeover advisor: a render of your own room, verified shopping links, size diagrams, step-by-step instructions and a makeover report.",
+  "author": {
+    "name": "dealism-ai"
+  },
+  "repository": "https://github.com/dealism-ai/home-makeover",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Home Makeover",
+    "shortDescription": "Redesign a room from a photo",
+    "longDescription": "Send a photo of a room, a corner or a piece of furniture, and Home Makeover works like an interior design consultant, one step at a time.\n\nFirst it tells you what is holding the room back and recommends one direction, with a render made from your own photo: same room, same camera angle, and the furniture you keep stays where it is. Then, when you ask, it goes deeper:\n- What to buy: a shopping list with links it has opened and checked, prices and totals, from stores in your region (IKEA, Target, Amazon, Nitori, Rakuten, Ohouse, PChome, Taobao and more).\n- Sizes and layout: floor plans and wall views, estimated from your photo, with the two or three measurements worth taking.\n- How to do it: steps with time, tools, which products each step uses, whether to do it yourself or hire someone, and where to find an installer.\n- A makeover report: one page with the before and after, clickable products, steps with diagrams and the full list, ready to share with family or an installer.\n\nIt also checks whether a piece of furniture will fit, shows products you paste as links inside your room, and plans a whole home. It answers in your language (English, Chinese, Japanese, Korean and more) and uses local units and local stores. Renter friendly: it can keep everything no-drill and reversible.\n\nRenders are illustrations. Sizes from photos are estimates; measure before you buy.",
+    "developerName": "Dealism PTE. LTD.",
+    "category": "Creativity",
+    "capabilities": [],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "defaultPrompt": "Help me redesign the room in my uploaded photo within my budget.",
+    "websiteURL": "https://github.com/dealism-ai/home-makeover",
+    "supportURL": "https://github.com/dealism-ai/home-makeover/issues",
+    "privacyPolicyURL": "https://aidecormake.com/privacy",
+    "termsOfServiceURL": "https://aidecormake.com/terms"
+  },
+  "license": "Proprietary"
+}

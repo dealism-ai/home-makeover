@@ -61,7 +61,13 @@ claude plugin install home-makeover@home-makeover
 
 ## 其他用法
 
-- **ChatGPT**：下載 [`dist/home-makeover.zip`](dist/home-makeover.zip)，在 Skills → 新增 → 從電腦上傳（能否上傳取決於你的方案和工作區設定）。ChatGPT 自己就能出效果圖。
+- **ChatGPT**：下載 [`dist/home-makeover-codex-skill.zip`](dist/home-makeover-codex-skill.zip)，在 Skills → 新增 → 從電腦上傳（能否上傳取決於你的方案和工作區設定）。ChatGPT 自己就能出效果圖。
 - **claude.ai**：下載 [`dist/home-makeover.skill`](dist/home-makeover.skill)，在設定 → Skills 裡上傳。
 - **Codex**：執行 `codex plugin marketplace add dealism-ai/home-makeover`, `codex plugin add home-makeover@home-makeover-codex`。
 - **其他 agent**：把 `plugins/home-makeover/skills/home-makeover/` 資料夾放進它的 skills 目錄。
+
+## Codex 1.8.5 / ChatGPT Skill
+
+[Codex installation guide](plugins/home-makeover-codex/README.md) · [Plugin ZIP](dist/home-makeover-codex.zip) · [Skill ZIP](dist/home-makeover-codex-skill.zip)
+
+Codex: **1.8.5**. Claude: **1.8.3**.
