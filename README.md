@@ -20,11 +20,11 @@ A free interior design skill by [DecorMake](https://aidecormake.com) for **Claud
 
 | Where you use it | How to install | Version |
 |---|---|---|
-| [Claude Code](#claude-code) | Two commands | 1.8.5 |
-| [Claude app](#claude-app-claudeai-and-desktop) (claude.ai, desktop) | Add this repo as a plugin marketplace, or upload a file | 1.8.5 |
-| [Codex](#codex) | Two commands | 1.8.5 |
-| [ChatGPT](#chatgpt) | Upload a ZIP under Skills | 1.8.5 |
-| [Other agents](#other-agents) | Copy a folder | 1.8.5 |
+| [Claude Code](#claude-code) | Two commands | 1.0.0 |
+| [Claude app](#claude-app-claudeai-and-desktop) (claude.ai, desktop) | Add this repo as a plugin marketplace, or upload a file | 1.0.0 |
+| [Codex](#codex) | Two commands | 1.0.0 |
+| [ChatGPT](#chatgpt) | Upload a ZIP under Skills | 1.0.0 |
+| [Other agents](#other-agents) | Copy a folder | 1.0.0 |
 
 ### Claude Code
 
@@ -106,8 +106,8 @@ Replies, drawings and documents use your language and local units: Simplified an
 
 | Package | Folder | Version | Notes |
 |---|---|---|---|
-| Claude (Claude Code, Claude app, other agents) | [`plugins/home-makeover`](plugins/home-makeover) | 1.8.5 | The original package |
-| Codex and ChatGPT | [`plugins/home-makeover-codex`](plugins/home-makeover-codex) | 1.8.5 | Same skill, with Codex question tools and English listing text |
+| Claude (Claude Code, Claude app, other agents) | [`plugins/home-makeover`](plugins/home-makeover) | 1.0.0 | The original package |
+| Codex and ChatGPT | [`plugins/home-makeover-codex`](plugins/home-makeover-codex) | 1.0.0 | Same skill, with Codex question tools and English listing text |
 
 ## Privacy and license
 

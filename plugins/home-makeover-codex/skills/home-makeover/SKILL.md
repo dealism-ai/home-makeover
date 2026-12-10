@@ -8,7 +8,7 @@ description: "Use when a user shares room photos, furniture links, product scree
 
 ## Codex 提问交互（本地适配）
 
-这是基于 Home Makeover 1.8.3 的本地 Codex 适配规则。该节统一下文对“结尾问题”和“选项菜单”的呈现方式；房间设计、采购、出图与报告工作流保持原要求。
+这是 Home Makeover 的 Codex 适配规则。该节统一下文对“结尾问题”和“选项菜单”的呈现方式；房间设计、采购、出图与报告工作流保持原要求。
 
 ### 首轮执行顺序
 

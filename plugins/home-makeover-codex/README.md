@@ -1,4 +1,4 @@
-# Home Makeover for Codex / ChatGPT — 1.8.5
+# Home Makeover for Codex / ChatGPT — 1.0.0
 
 Home Makeover is a skills-only home makeover advisor published by Dealism PTE. LTD. It uses the current host's available photo-editing, browsing and local file tools to help with room makeovers, furniture fit, regional shopping recommendations, layouts and implementation reports.
 
@@ -11,7 +11,7 @@ Support: https://github.com/dealism-ai/home-makeover/issues
 Privacy: https://aidecormake.com/privacy
 Terms: https://aidecormake.com/terms
 
-Version 1.8.5 is the ChatGPT/Codex adaptation of the Home Makeover 1.8.3 source. It includes host-aware interactive questions, a complete-report entry and English listing metadata. The original Claude package is maintained separately in `plugins/home-makeover` at version 1.8.3.
+Version 1.0.0 is the ChatGPT/Codex adaptation of Home Makeover. It includes host-aware interactive questions, a complete-report entry and English listing metadata. The original Claude package is maintained separately in `plugins/home-makeover` at version 1.0.0.
 
 ## Install in Codex
 

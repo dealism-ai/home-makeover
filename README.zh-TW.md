@@ -20,11 +20,11 @@
 
 | 在哪裡用 | 怎麼裝 | 版本 |
 |---|---|---|
-| [Claude Code](#claude-code) | 兩行指令 | 1.8.5 |
-| [Claude 網頁版和桌面版](#claude-網頁版和桌面版) | 把這個儲存庫加為外掛市集，或上傳檔案 | 1.8.5 |
-| [Codex](#codex) | 兩行指令 | 1.8.5 |
-| [ChatGPT](#chatgpt) | 在 Skills 上傳 ZIP | 1.8.5 |
-| [其他 agent](#其他-agent) | 複製一個資料夾 | 1.8.5 |
+| [Claude Code](#claude-code) | 兩行指令 | 1.0.0 |
+| [Claude 網頁版和桌面版](#claude-網頁版和桌面版) | 把這個儲存庫加為外掛市集，或上傳檔案 | 1.0.0 |
+| [Codex](#codex) | 兩行指令 | 1.0.0 |
+| [ChatGPT](#chatgpt) | 在 Skills 上傳 ZIP | 1.0.0 |
+| [其他 agent](#其他-agent) | 複製一個資料夾 | 1.0.0 |
 
 ### Claude Code
 
@@ -106,8 +106,8 @@ codex plugin add home-makeover@home-makeover-codex
 
 | 版本包 | 資料夾 | 版本 | 說明 |
 |---|---|---|---|
-| Claude（Claude Code、Claude 網頁版和桌面版、其他 agent） | [`plugins/home-makeover`](plugins/home-makeover) | 1.8.5 | 原版 |
-| Codex 和 ChatGPT | [`plugins/home-makeover-codex`](plugins/home-makeover-codex) | 1.8.5 | 內容和 Claude 版相同，另外配合 Codex 的提問工具，上架文字用英文 |
+| Claude（Claude Code、Claude 網頁版和桌面版、其他 agent） | [`plugins/home-makeover`](plugins/home-makeover) | 1.0.0 | 原版 |
+| Codex 和 ChatGPT | [`plugins/home-makeover-codex`](plugins/home-makeover-codex) | 1.0.0 | 內容和 Claude 版相同，另外配合 Codex 的提問工具，上架文字用英文 |
 
 ## 隱私和授權
 
