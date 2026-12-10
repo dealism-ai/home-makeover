@@ -1,0 +1,12 @@
+{
+  "name": "home-makeover-codex",
+  "interface": { "displayName": "Home Makeover" },
+  "plugins": [
+    {
+      "name": "home-makeover",
+      "source": { "source": "local", "path": "./plugins/home-makeover" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Creativity"
+    }
+  ]
+}

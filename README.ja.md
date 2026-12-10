@@ -63,4 +63,5 @@ Claude Code で `/plugin` と入力し、マーケットプレイス `dealism-ai
 
 - **ChatGPT**：[`dist/home-makeover.zip`](dist/home-makeover.zip) をダウンロードし、Skills → 追加 → コンピューターからアップロード（利用できるかはプランとワークスペースの設定によります）。イメージ図は ChatGPT 自身が作ります。
 - **claude.ai**：[`dist/home-makeover.skill`](dist/home-makeover.skill) をダウンロードし、設定 → Skills からアップロードします。
-- **Codex やほかのエージェント**：`plugins/home-makeover/skills/home-makeover/` フォルダをそのエージェントの skills ディレクトリに入れます。
+- **Codex**：`codex plugin marketplace add dealism-ai/home-makeover`, `codex plugin add home-makeover@home-makeover-codex` を実行します。
+- **ほかのエージェント**：`plugins/home-makeover/skills/home-makeover/` フォルダをそのエージェントの skills ディレクトリに入れます。

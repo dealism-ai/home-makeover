@@ -63,4 +63,5 @@ Replies, drawings and documents use your language and local units: Simplified an
 
 - **ChatGPT**: download [`dist/home-makeover.zip`](dist/home-makeover.zip) and upload it under Skills → Add → Upload from your computer (availability depends on your plan and workspace settings). ChatGPT draws the renders itself.
 - **claude.ai**: download [`dist/home-makeover.skill`](dist/home-makeover.skill) and upload it under Settings → Skills.
-- **Codex or other agents**: copy the `plugins/home-makeover/skills/home-makeover/` folder into the agent's skills directory.
+- **Codex**: run `codex plugin marketplace add dealism-ai/home-makeover`, `codex plugin add home-makeover@home-makeover-codex`.
+- **Other agents**: copy the `plugins/home-makeover/skills/home-makeover/` folder into the agent's skills directory.

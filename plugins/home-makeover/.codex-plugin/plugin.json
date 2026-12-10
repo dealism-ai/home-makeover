@@ -1,0 +1,24 @@
+{
+  "name": "home-makeover",
+  "version": "1.8.3",
+  "description": "Home and room makeover advisor: a render of your own room, verified shopping links, size diagrams, step-by-step instructions and a makeover report.",
+  "author": {
+    "name": "dealism-ai"
+  },
+  "repository": "https://github.com/dealism-ai/home-makeover",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Home Makeover 家居改造顾问",
+    "shortDescription": "发一张房间照片，出效果图、清单、尺寸图和改造方案",
+    "longDescription": "像室内设计顾问一样一步步来：先给判断和基于你房间照片的效果图，再按需要给带真实链接的购物清单、尺寸图、做法和时长，最后汇总成一份能发给家人和师傅的改造方案书。支持中文、繁中、日语、韩语、英语和当地的店。",
+    "developerName": "dealism-ai",
+    "category": "Creativity",
+    "capabilities": [
+      "Skills"
+    ],
+    "defaultPrompt": [
+      "Use $home-makeover 这是我家客厅的照片，想改得温馨一点，预算 5000，租房不能打孔"
+    ]
+  },
+  "license": "Proprietary"
+}
