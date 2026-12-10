@@ -190,7 +190,7 @@ def main():
         new = it.get("new")
         svg.append(f'<rect x="{X(it["x"])}" y="{Y(it["bottom"]+it["h"])}" width="{it["w"]*SCALE}" height="{max(it["h"]*SCALE,3)}" '
                    f'fill="{"#F5D9B8" if new else "#E3DED6"}" stroke="{"#C0703A" if new else "#777"}" stroke-width="2" rx="2"/>')
-        tag = it["label"] if (not it.get("id") or str(it["label"]).startswith(str(it["id"]))) else f'{it["id"]} {it["label"]}' 
+        tag = it["label"] if (not it.get("id") or str(it["label"]).startswith(str(it["id"]))) else f'{it["id"]} {it["label"]}'
         cy = Y(it["bottom"] + it["h"] / 2) if it["h"] >= 12 else Y(it["bottom"] + it["h"]) - 6
         put(X(it["x"]+it["w"]/2), cy + 4, tag, "#222", "middle", up=True, bold=True)
         rx = X(it["x"] + it["w"]) + 4

@@ -208,7 +208,7 @@ def draw_room(data, OX, OY, min_gap, lang="zh", units="metric", focus=None):
         hi = it.get("new") or focus
         fill = "#F5D9B8" if hi else "#E3DED6"
         if it.get("rug"):  # 地毯半透明，压在它上面的茶几、床脚还看得见
-            fill = fill + '" fill-opacity="0.55' 
+            fill = fill + '" fill-opacity="0.55'
         stroke = "#C0703A" if hi else "#777"
         if it.get("shape") == "round":  # 圆桌、圆凳、圆形地毯：画成椭圆
             svg.append(f'<ellipse cx="{px(it["x"] + it["w"] / 2)}" cy="{py(it["y"] + it["d"] / 2)}" rx="{it["w"]*SCALE/2}" ry="{it["d"]*SCALE/2}" '

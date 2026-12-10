@@ -77,7 +77,7 @@ Edit this photo of a home. Keep the camera angle, layout, furniture, finishes, o
 <模式规则句>
 Target style: <风格英文名> <房间英文名>. <风格搜索关键词 2–4 个>.
 Color palette: <方案的 3–5 个色值>.
-Materials: <材质>. 
+Materials: <材质>.
 Changes: <逐件写本次方案：物件 + 颜色材质 + 位置 + 相对尺寸>.
 Keep: <要保留的东西，逐件点名>.
 <安全或约束：如 "Curtains stop at the window sill and do not cover the heater below the window.">

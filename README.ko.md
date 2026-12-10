@@ -20,11 +20,11 @@
 
 | 어디서 쓰나요 | 설치 방법 | 버전 |
 |---|---|---|
-| [Claude Code](#claude-code) | 명령어 두 줄 | 1.8.3 |
-| [Claude 웹·데스크톱 앱](#claude-웹데스크톱-앱) | 이 저장소를 플러그인 마켓플레이스로 추가하거나 파일 업로드 | 1.8.3 |
+| [Claude Code](#claude-code) | 명령어 두 줄 | 1.8.5 |
+| [Claude 웹·데스크톱 앱](#claude-웹데스크톱-앱) | 이 저장소를 플러그인 마켓플레이스로 추가하거나 파일 업로드 | 1.8.5 |
 | [Codex](#codex) | 명령어 두 줄 | 1.8.5 |
 | [ChatGPT](#chatgpt) | Skills에 ZIP 업로드 | 1.8.5 |
-| [다른 에이전트](#다른-에이전트) | 폴더 복사 | 1.8.3 |
+| [다른 에이전트](#다른-에이전트) | 폴더 복사 | 1.8.5 |
 
 ### Claude Code
 
@@ -106,8 +106,8 @@ GitHub에서 내려받는 버전이며, OpenAI 플러그인 디렉터리에 등�
 
 | 패키지 | 폴더 | 버전 | 설명 |
 |---|---|---|---|
-| Claude(Claude Code, Claude 웹·데스크톱 앱, 다른 에이전트) | [`plugins/home-makeover`](plugins/home-makeover) | 1.8.3 | 원본 |
-| Codex와 ChatGPT | [`plugins/home-makeover-codex`](plugins/home-makeover-codex) | 1.8.5 | 1.8.3 기반, Codex 질문 도구 지원, '전체 리포트 만들기' 선택지를 항상 표시 |
+| Claude(Claude Code, Claude 웹·데스크톱 앱, 다른 에이전트) | [`plugins/home-makeover`](plugins/home-makeover) | 1.8.5 | 원본 |
+| Codex와 ChatGPT | [`plugins/home-makeover-codex`](plugins/home-makeover-codex) | 1.8.5 | Claude 버전과 같은 내용, Codex 질문 도구 지원, 등록용 문구는 영어 |
 
 ## 개인정보와 라이선스
 

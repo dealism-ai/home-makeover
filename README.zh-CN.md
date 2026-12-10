@@ -20,11 +20,11 @@
 
 | 在哪里用 | 怎么装 | 版本 |
 |---|---|---|
-| [Claude Code](#claude-code) | 两行命令 | 1.8.3 |
-| [Claude 网页版和桌面版](#claude-网页版和桌面版) | 把这个仓库添加为插件市场，或上传文件 | 1.8.3 |
+| [Claude Code](#claude-code) | 两行命令 | 1.8.5 |
+| [Claude 网页版和桌面版](#claude-网页版和桌面版) | 把这个仓库添加为插件市场，或上传文件 | 1.8.5 |
 | [Codex](#codex) | 两行命令 | 1.8.5 |
 | [ChatGPT](#chatgpt) | 在 Skills 里上传 ZIP | 1.8.5 |
-| [其他 agent](#其他-agent) | 复制一个文件夹 | 1.8.3 |
+| [其他 agent](#其他-agent) | 复制一个文件夹 | 1.8.5 |
 
 ### Claude Code
 
@@ -106,8 +106,8 @@ codex plugin add home-makeover@home-makeover-codex
 
 | 版本包 | 文件夹 | 版本 | 说明 |
 |---|---|---|---|
-| Claude（Claude Code、Claude 网页版和桌面版、其他 agent） | [`plugins/home-makeover`](plugins/home-makeover) | 1.8.3 | 原版 |
-| Codex 和 ChatGPT | [`plugins/home-makeover-codex`](plugins/home-makeover-codex) | 1.8.5 | 基于 1.8.3，加了 Codex 的提问工具，并且始终保留"生成完整报告"选项 |
+| Claude（Claude Code、Claude 网页版和桌面版、其他 agent） | [`plugins/home-makeover`](plugins/home-makeover) | 1.8.5 | 原版 |
+| Codex 和 ChatGPT | [`plugins/home-makeover-codex`](plugins/home-makeover-codex) | 1.8.5 | 内容和 Claude 版相同，另外适配了 Codex 的提问工具，上架文字用英文 |
 
 ## 隐私和许可
 

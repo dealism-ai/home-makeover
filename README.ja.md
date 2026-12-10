@@ -20,11 +20,11 @@
 
 | 使う場所 | インストール方法 | バージョン |
 |---|---|---|
-| [Claude Code](#claude-code) | コマンド 2 行 | 1.8.3 |
-| [Claude のウェブ版・デスクトップ版](#claude-のウェブ版デスクトップ版) | このリポジトリをプラグインマーケットプレイスとして追加、またはファイルをアップロード | 1.8.3 |
+| [Claude Code](#claude-code) | コマンド 2 行 | 1.8.5 |
+| [Claude のウェブ版・デスクトップ版](#claude-のウェブ版デスクトップ版) | このリポジトリをプラグインマーケットプレイスとして追加、またはファイルをアップロード | 1.8.5 |
 | [Codex](#codex) | コマンド 2 行 | 1.8.5 |
 | [ChatGPT](#chatgpt) | Skills に ZIP をアップロード | 1.8.5 |
-| [ほかのエージェント](#ほかのエージェント) | フォルダをコピー | 1.8.3 |
+| [ほかのエージェント](#ほかのエージェント) | フォルダをコピー | 1.8.5 |
 
 ### Claude Code
 
@@ -106,8 +106,8 @@ codex plugin add home-makeover@home-makeover-codex
 
 | パッケージ | フォルダ | バージョン | 説明 |
 |---|---|---|---|
-| Claude（Claude Code、Claude のウェブ版・デスクトップ版、ほかのエージェント） | [`plugins/home-makeover`](plugins/home-makeover) | 1.8.3 | オリジナル版 |
-| Codex と ChatGPT | [`plugins/home-makeover-codex`](plugins/home-makeover-codex) | 1.8.5 | 1.8.3 をもとに、Codex の質問ツールに対応し、「完全なレポートを作る」の選択肢を常に表示 |
+| Claude（Claude Code、Claude のウェブ版・デスクトップ版、ほかのエージェント） | [`plugins/home-makeover`](plugins/home-makeover) | 1.8.5 | オリジナル版 |
+| Codex と ChatGPT | [`plugins/home-makeover-codex`](plugins/home-makeover-codex) | 1.8.5 | 中身は Claude 版と同じで、Codex の質問ツールに対応し、掲載用の文言は英語 |
 
 ## プライバシーとライセンス
 
